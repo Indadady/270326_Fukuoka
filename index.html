@@ -59,12 +59,13 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         section { scroll-margin-top: 88px; }
         body.event-day section { scroll-margin-top: 148px; }
-        .brand-logo { height: 3.35rem; width: auto; object-fit: contain; }
-        @media(min-width:768px){ .brand-logo { height: 3.9rem; } }
-        header .brand-logo { height: 3.5rem; }
-        @media(min-width:768px){ header .brand-logo { height: 4.15rem; } }
-        footer .brand-logo { height: 4.25rem; }
-        @media(min-width:768px){ footer .brand-logo { height: 5rem; } }
+        .brand-logo { height: 2.1rem; width: auto; object-fit: contain; }
+        @media(min-width:768px){ .brand-logo { height: 2.35rem; } }
+        header .brand-logo { height: 2.15rem; }
+        @media(min-width:768px){ header .brand-logo { height: 2.4rem; } }
+        footer .brand-logo { height: 2.6rem; }
+        @media(min-width:768px){ footer .brand-logo { height: 2.9rem; } }
+        .print-header-top img { height: 40px !important; }
         .timeline-dot { position: absolute; left: -25px; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tw-ring-color); background-color: var(--tw-bg-color); }
         @media(max-width:1023px){ .timeline-dot { left: -20px; width: 14px; height: 14px; } }
         .schedule-media { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
@@ -146,7 +147,7 @@
     <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 no-print border-b-4 border-tm">
         <nav class="container mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3 shrink-0">
-                <a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" title="스페로투어" class="inline-flex items-center bg-slate-950 rounded-xl px-2.5 py-1.5"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></a>
+                <a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" title="스페로투어" class="inline-flex items-center bg-white border border-slate-200 rounded-lg px-2 py-1 shadow-sm"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></a>
                 <span id="d-day-badge" class="bg-tm text-white text-[10px] px-2.5 py-1 rounded-full font-bold shadow-sm">일정 계산중</span>
             </div>
             <div class="flex-1 overflow-x-auto no-scrollbar ml-3 md:ml-6">
@@ -270,7 +271,7 @@
         <section id="home" class="hero-bg min-h-[72vh] flex items-center justify-center text-center px-4">
             <div class="text-white z-10 w-full max-w-4xl py-16 md:py-20">
                 <p class="brand-en text-[11px] md:text-xs font-bold text-blue-100 mb-3 tracking-[0.22em]">SPERO WORLD TRAVEL</p>
-                <img src="assets/images/spero-logo.png" alt="스페로투어" class="h-12 md:h-16 mx-auto mb-6 drop-shadow-lg">
+                <img src="assets/images/spero-logo.png" alt="스페로투어" class="h-8 md:h-9 mx-auto mb-5 rounded-md shadow-md">
                 <p class="inline-block bg-white text-tm text-xs md:text-sm font-extrabold px-4 py-1.5 rounded-md mb-5">영진골프</p>
                 <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight tracking-tight">일본 큐슈<br><span class="text-white">파크골프 2박 3일</span></h1>
                 <p class="text-sm md:text-base text-blue-50/95 font-medium mb-2">해외여행 · 골프여행 · 맞춤형 여행</p>
@@ -339,9 +340,48 @@
                 </div>
             </div>
         </section>
-        <section id="smart-info" class="py-16 bg-slate-50 border-t"><div class="container mx-auto px-4 max-w-6xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">여행 스마트 정보</h2><p class="text-sm text-slate-500 mt-2">날씨와 일본어 회화, 준비물만 간결하게 확인하세요.</p></div><div class="grid md:grid-cols-2 gap-5"><div class="bg-gradient-to-br from-blue-600 to-tm-dark rounded-2xl p-6 text-white"><h3 class="text-sm font-bold text-blue-100 mb-2">후쿠오카 · 벳부 날씨</h3><p id="weather-temp" class="text-5xl font-black">--°</p><p id="weather-desc" class="text-sm mt-1">불러오는 중</p><p id="clothing-desc" class="text-xs mt-4 bg-white/15 rounded-xl p-3">3월 겉옷과 편한 운동화를 준비해 주세요.</p><div id="weekly-forecast" class="flex gap-2 overflow-x-auto no-scrollbar mt-4 text-xs"></div></div><div class="bg-tm rounded-2xl p-6 text-white flex flex-col justify-center items-center text-center"><div class="text-4xl mb-3">🇯🇵</div><h3 class="text-xl font-bold">일본어 회화 카드</h3><p class="text-sm text-blue-100 mt-2 mb-5">식당·이동·도움 요청 문장을 바로 보여 주세요.</p><button onclick="openPhraseModal()" class="bg-white text-tm font-bold px-6 py-3 rounded-xl">회화 카드 열기</button></div></div></div></section>
-        <section id="check" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-6"><div class="bg-slate-50 rounded-2xl border p-6"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl">짐 체크</h3><button onclick="resetChecklist()" class="text-xs text-slate-400 underline">초기화</button></div><div id="checklist-container" class="space-y-2"></div></div><div class="bg-yellow-50 rounded-2xl border border-yellow-200 p-6 flex flex-col"><h3 class="font-bold text-xl mb-3 text-yellow-800">메모</h3><textarea id="travel-memo" class="flex-1 min-h-[220px] rounded-2xl border border-yellow-300 p-4 text-sm" placeholder="방 번호나 개인 준비사항을 적어 두세요. 이 기기에 저장됩니다."></textarea></div></div></section>
-        <section id="contact" class="py-16 bg-blue-50 border-t"><div class="container mx-auto px-4 max-w-5xl"><h2 class="text-3xl font-bold text-center mb-8">연락</h2><div class="grid md:grid-cols-2 gap-4"><div class="bg-tm text-white rounded-2xl p-7"><div class="bg-slate-950 rounded-2xl px-4 py-3 inline-flex mb-5"><img src="assets/images/spero-logo.png" alt="스페로투어" class="h-12 md:h-14"></div><div class="space-y-3"><div class="contact-row"><span class="contact-badge bg-white/20">대표</span><div><p class="font-bold">정기원</p><a class="text-blue-100 font-bold" href="tel:01082632788">010-8263-2788</a></div></div><div class="contact-row"><span class="contact-badge bg-white/20">홈</span><a class="font-bold underline break-all" href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer">sperotour.ybtour.co.kr</a></div><div class="contact-row"><span class="contact-badge bg-white/20">현지</span><div><p class="font-bold">현지 가이드 · 미정</p><p class="text-sm text-blue-100">출발 전 안내</p></div></div></div></div><div class="bg-white rounded-2xl border p-7"><h3 class="font-bold text-xl text-rose-800 mb-3">주후쿠오카 대한민국 총영사관</h3><a href="tel:+81927710461" class="font-bold">+81-92-771-0461</a><p class="text-sm text-slate-500 mt-1 mb-4">긴급 상황에는 영사콜센터를 이용하세요.</p><p class="text-sm font-bold">영사콜센터 24시간</p><a href="tel:+82232100404" class="text-rose-600 font-bold">+82-2-3210-0404</a></div></div></div></section>
+        <section id="smart-info" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-10">
+                    <span class="brand-en text-tm font-extrabold tracking-[0.16em] text-[11px]">SMART TRAVEL</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">실시간 날씨 · 일본어 회화</h2>
+                    <p class="text-sm text-slate-500 mt-2">후쿠오카·벳부 기준 날씨와 옷차림, 현장에서 바로 보여주는 일본어 문장</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-gradient-to-br from-tm to-tm-dark rounded-2xl p-6 text-white shadow-md relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+                        <div class="absolute -right-6 -top-6 text-white/10 text-9xl"><i class="fa-solid fa-cloud-sun"></i></div>
+                        <div class="relative z-10">
+                            <h3 class="font-bold text-sm text-blue-100 mb-4"><i class="fa-solid fa-location-dot mr-2"></i>후쿠오카 · 벳부 실시간 날씨</h3>
+                            <div class="flex justify-between items-end mb-5">
+                                <div>
+                                    <span id="weather-temp" class="text-5xl font-black tracking-tighter">--°</span>
+                                    <p id="weather-desc" class="text-sm font-medium mt-1 text-blue-100">연동 중...</p>
+                                </div>
+                                <div id="weather-icon" class="text-6xl"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                            </div>
+                            <div class="bg-white/20 rounded-xl p-3.5 text-xs leading-relaxed border border-white/20">
+                                <p class="font-bold text-blue-50 mb-1"><i class="fa-solid fa-shirt mr-1"></i>오늘 옷차림 팁</p>
+                                <span id="clothing-desc">3월 큐슈는 아침저녁이 쌀쌀합니다. 겉옷과 편한 골프화를 준비하세요.</span>
+                            </div>
+                        </div>
+                        <div class="relative z-10 mt-5">
+                            <p class="text-[10px] font-bold text-blue-100 mb-2">5일 예보</p>
+                            <div id="weekly-forecast" class="flex overflow-x-auto no-scrollbar gap-2 pb-1 border-t border-white/10 pt-3">
+                                <p class="text-xs text-white/50">불러오는 중...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-tm rounded-2xl p-7 text-white shadow-md flex flex-col justify-center">
+                        <div class="text-4xl mb-4">🇯🇵</div>
+                        <h3 class="font-bold text-2xl mb-2"><i class="fa-solid fa-comment-dots text-blue-200 mr-2"></i>원클릭 일본어 회화</h3>
+                        <p class="text-blue-100 text-sm leading-relaxed mb-6">인사·식당·골프장·온천·쇼핑·긴급 문장을 화면에 크게 보여 주세요. 현지인에게 그대로 보여주면 됩니다.</p>
+                        <button type="button" onclick="openPhraseModal()" class="w-full sm:w-auto self-start bg-white text-tm font-bold py-3.5 px-7 rounded-xl shadow-md hover:bg-blue-50 text-base">스마트 회화판 열기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="check" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-6"><div class="bg-slate-50 rounded-2xl border p-6"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl">여행준비물 체크</h3><button onclick="resetChecklist()" class="text-xs text-slate-400 underline">초기화</button></div><div id="checklist-container" class="space-y-2"></div></div><div class="bg-yellow-50 rounded-2xl border border-yellow-200 p-6 flex flex-col"><h3 class="font-bold text-xl mb-3 text-yellow-800">메모</h3><textarea id="travel-memo" class="flex-1 min-h-[220px] rounded-2xl border border-yellow-300 p-4 text-sm" placeholder="방 번호, 개인 준비사항 등을 적어 두세요. 이 기기에만 저장됩니다."></textarea></div></div></section>
+        <section id="contact" class="py-16 bg-blue-50 border-t"><div class="container mx-auto px-4 max-w-5xl"><h2 class="text-3xl font-bold text-center mb-8">연락</h2><div class="grid md:grid-cols-2 gap-4"><div class="bg-tm text-white rounded-2xl p-7"><div class="bg-white rounded-xl px-3 py-2 inline-flex mb-5 border border-white/30"><img src="assets/images/spero-logo.png" alt="스페로투어" class="h-8 md:h-9"></div><div class="space-y-3"><div class="contact-row"><span class="contact-badge bg-white/20">대표</span><div><p class="font-bold">정기원</p><a class="text-blue-100 font-bold" href="tel:01082632788">010-8263-2788</a></div></div><div class="contact-row"><span class="contact-badge bg-white/20">홈</span><a class="font-bold underline break-all" href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer">sperotour.ybtour.co.kr</a></div><div class="contact-row"><span class="contact-badge bg-white/20">현지</span><div><p class="font-bold">현지 가이드 · 미정</p><p class="text-sm text-blue-100">출발 전 안내</p></div></div></div></div><div class="bg-white rounded-2xl border p-7"><h3 class="font-bold text-xl text-rose-800 mb-3">주후쿠오카 대한민국 총영사관</h3><a href="tel:+81927710461" class="font-bold">+81-92-771-0461</a><p class="text-sm text-slate-500 mt-1 mb-4">긴급 상황에는 영사콜센터를 이용하세요.</p><p class="text-sm font-bold">영사콜센터 24시간</p><a href="tel:+82232100404" class="text-rose-600 font-bold">+82-2-3210-0404</a></div></div></div></section>
         <section id="esg" class="py-16 bg-slate-800 text-white no-print">
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="flex flex-col md:flex-row items-center gap-10">
@@ -372,25 +412,49 @@
             </div>
         </section>
     </main>
-    <footer class="bg-slate-100 pt-0 pb-24 md:pb-10 no-print border-t px-4"><div class="spero-strip text-white text-center text-[11px] md:text-xs font-bold tracking-wide py-2.5 brand-en">SPERO WORLD TRAVEL · GOLF &amp; CUSTOM TOUR</div><div class="pt-10"><div class="max-w-5xl mx-auto w-full"><div class="bg-white border border-rose-200 rounded-2xl p-5 text-xs text-slate-600 leading-relaxed text-center mb-5">본 스마트 가이드북은 (주)투어메이커의 고유 지적재산입니다. <span class="tm-client-name">영진골프</span> 전용 제안서·스마트 가이드북이며, 외부 유출 시 접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-bold text-rose-700">-</span>회)가 자동 기록됩니다.</div><div class="bg-white rounded-2xl border p-7 text-center"><div class="inline-flex bg-slate-950 rounded-2xl px-3 py-2 mb-3"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></div><p class="text-sm font-bold text-slate-700">SPERO WORLD TRAVEL · 대표 정기원</p><a href="tel:01082632788" class="text-tm font-bold">010-8263-2788</a><span class="text-slate-300 mx-2">·</span><a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" class="text-tm font-bold underline">공식 홈페이지</a><p class="text-xs text-slate-500 mt-4">해외여행 · 국내여행 · 골프여행 · 맞춤형 여행</p><p class="text-sm font-bold text-slate-700 mt-3">항상 스페로투어를 이용해 주셔서 감사합니다.</p></div></div></div></footer>
+    <footer class="bg-slate-100 pt-0 pb-24 md:pb-10 no-print border-t px-4"><div class="spero-strip text-white text-center text-[11px] md:text-xs font-bold tracking-wide py-2.5 brand-en">SPERO WORLD TRAVEL · GOLF &amp; CUSTOM TOUR</div><div class="pt-10"><div class="max-w-5xl mx-auto w-full"><div class="bg-white border border-rose-200 rounded-2xl p-5 text-xs text-slate-600 leading-relaxed text-center mb-5">본 스마트 가이드북은 (주)투어메이커의 고유 지적재산입니다. <span class="tm-client-name">영진골프</span> 전용 제안서·스마트 가이드북이며, 외부 유출 시 접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-bold text-rose-700">-</span>회)가 자동 기록됩니다.</div><div class="bg-white rounded-2xl border p-7 text-center"><div class="inline-flex bg-white border border-slate-200 rounded-xl px-3 py-2 mb-3 shadow-sm"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></div><p class="text-sm font-bold text-slate-700">SPERO WORLD TRAVEL · 대표 정기원</p><a href="tel:01082632788" class="text-tm font-bold">010-8263-2788</a><span class="text-slate-300 mx-2">·</span><a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" class="text-tm font-bold underline">공식 홈페이지</a><p class="text-xs text-slate-500 mt-4">해외여행 · 국내여행 · 골프여행 · 맞춤형 여행</p><p class="text-sm font-bold text-slate-700 mt-3">항상 스페로투어를 이용해 주셔서 감사합니다.</p></div></div></div></footer>
 
-    <div id="phrase-modal" class="fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-black/70 px-0 sm:px-4 no-print" onclick="closePhraseModal()">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl max-h-[85vh] overflow-hidden flex flex-col" onclick="event.stopPropagation()">
-            <div class="bg-tm text-white p-4 flex justify-between items-center"><h3 class="font-bold">일본어 카드</h3><button type="button" onclick="closePhraseModal()" class="text-xl" aria-label="닫기">×</button></div>
-            <div class="p-4 grid grid-cols-2 gap-2 overflow-y-auto bg-slate-50">
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('👋','안녕하세요','こんにちは','곤니치와')">안녕하세요</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🙏','감사합니다','ありがとうございます','아리가토 고자이마스')">감사합니다</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('♨️','온천은 어디인가요?','温泉はどこですか？','온센와 도코데스카')">온천</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🚻','화장실은 어디인가요?','トイレはどこですか？','토이레와 도코데스카')">화장실</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('💳','계산해 주세요','お会計をお願いします','오카이케이오 오네가이시마스')">계산</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🍜','맛있습니다','おいしいです','오이시이데스')">맛있어요</button>
-                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🚌','버스는 어디인가요?','バスはどこですか？','바스와 도코데스카')">버스</button>
-                <button type="button" class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-sm font-bold text-rose-700" onclick="showPhrase('🚨','도와주세요','助けてください','타스케테 쿠다사이')">도와주세요</button>
+    <div id="phrase-modal" class="fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-0 sm:px-4 no-print" onclick="closePhraseModal()">
+        <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[88vh] overflow-hidden flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+            <div class="bg-tm text-white p-4 flex justify-between items-center shrink-0">
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-language mr-2"></i>일본어 회화판</h3>
+                <button type="button" onclick="closePhraseModal()" class="text-xl leading-none" aria-label="닫기">×</button>
             </div>
-            <div id="phrase-display" class="hidden p-5 border-t text-center">
-                <p id="p-kr" class="font-bold text-slate-500"></p>
-                <p id="p-jp" class="text-3xl font-black text-tm my-2"></p>
-                <p id="p-prn" class="text-sm text-blue-600 font-bold"></p>
+            <div class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto bg-slate-50">
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('👋','안녕하세요','こんにちは','곤니치와')">👋 안녕하세요</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🌅','처음 뵙겠습니다','はじめまして','하지메마시테')">🌅 처음뵙겠습니다</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🙏','감사합니다','ありがとうございます','아리가토 고자이마스')">🙏 감사합니다</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🙇','죄송합니다','すみません','스미마센')">🙇 죄송합니다</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('😊','잘 부탁드립니다','よろしくお願いします','요로시쿠 오네가이시마스')">😊 잘부탁</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🙋','네 / 알겠습니다','はい / わかりました','하이 / 와카리마시타')">🙋 네·알겠음</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🚻','화장실은 어디인가요?','トイレはどこですか？','토이레와 도코데스카')">🚻 화장실</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('💳','계산해 주세요','お会計をお願いします','오카이케이오 오네가이시마스')">💳 계산</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('💧','물 주세요','お水をください','오미즈오 쿠다사이')">💧 물</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🍜','맛있습니다','おいしいです','오이시이데스')">🍜 맛있어요</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🥢','메뉴 추천해 주세요','おすすめは何ですか？','오스스메와 난데스카')">🥢 추천</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🌶️','맵지 않게 해 주세요','辛くしないでください','카라쿠 시나이데 쿠다사이')">🌶️ 안맵게</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('⛳','파크골프장은 어디인가요?','パークゴルフ場はどこですか？','파쿠고루후죠와 도코데스카')">⛳ 골프장</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🏌️','라운드 예약했습니다','予約しています','요야쿠시테이마스')">🏌️ 예약함</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🎒','클럽 대여해 주세요','クラブを借りたいです','쿠라부오 카리타이데스')">🎒 클럽대여</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('♨️','온천은 어디인가요?','温泉はどこですか？','온센와 도코데스카')">♨️ 온천</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🧴','샴푸·수건 있나요?','シャンプーとタオルはありますか？','샴푸토 타오루와 아리마스카')">🧴 샴푸수건</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🏨','체크인하고 싶습니다','チェックインをお願いします','첵쿠인오 오네가이시마스')">🏨 체크인</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🔑','방을 안내해 주세요','部屋を案内してください','헤야오 안나이시테 쿠다사이')">🔑 객실안내</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🚌','버스는 어디인가요?','バスはどこですか？','바스와 도코데스카')">🚌 버스</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🚕','택시 타려면요?','タクシー乗り場はどこですか？','탁쿠시 노리바와 도코데스카')">🚕 택시</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🗺️','이 장소로 가고 싶습니다','ここに行きたいです','코코니 이키타이데스')">🗺️ 여기로</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('📸','사진 찍어 주세요','写真を撮ってください','샤신오 못테 쿠다사이')">📸 사진부탁</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🛍️','이것 얼마인가요?','これはいくらですか？','코레와 이쿠라데스카')">🛍️ 얼마예요</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('🧾','영수증 주세요','レシートをください','레시토오 쿠다사이')">🧾 영수증</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('📶','와이파이 비밀번호요','Wi-Fiのパスワードは？','와이파이노 파스와도와')">📶 와이파이</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold hover:bg-blue-50" onclick="showPhrase('💊','약국은 어디인가요?','薬局はどこですか？','얏쿄쿠와 도코데스카')">💊 약국</button>
+                <button type="button" class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-sm font-bold text-rose-700 hover:bg-rose-100" onclick="showPhrase('🚨','도와주세요','助けてください','타스케테 쿠다사이')">🚨 도와주세요</button>
+            </div>
+            <div id="phrase-display" class="hidden p-5 border-t text-center bg-white shrink-0">
+                <p id="p-kr" class="font-bold text-slate-500 text-sm"></p>
+                <p id="p-jp" class="text-2xl sm:text-3xl font-black text-tm my-2 break-keep"></p>
+                <p id="p-prn" class="text-sm text-blue-700 font-bold bg-blue-50 inline-block px-3 py-1 rounded-full"></p>
+                <p class="text-xs text-rose-500 font-bold mt-3 animate-pulse"><i class="fa-solid fa-mobile-screen mr-1"></i>현지인에게 이 화면을 보여 주세요</p>
             </div>
         </div>
     </div>
@@ -562,15 +626,50 @@
         })();
 
         async function initLiveWidgets() {
+            const wEl = document.getElementById('weekly-forecast');
+            const iconEl = document.getElementById('weather-icon');
+            function getW(c) {
+                if (c === 0) return { i:'fa-sun', col:'text-yellow-300', d:'맑음' };
+                if (c <= 3) return { i:'fa-cloud-sun', col:'text-amber-200', d:'구름 조금' };
+                if (c >= 45 && c <= 48) return { i:'fa-smog', col:'text-slate-200', d:'안개' };
+                if (c >= 51 && c <= 67) return { i:'fa-cloud-rain', col:'text-blue-200', d:'비' };
+                if (c >= 71 && c <= 77) return { i:'fa-snowflake', col:'text-sky-100', d:'눈' };
+                if (c >= 80) return { i:'fa-cloud-showers-heavy', col:'text-blue-300', d:'소나기' };
+                return { i:'fa-cloud', col:'text-slate-200', d:'흐림' };
+            }
+            function clothingTip(temp, code) {
+                const rainy = (code >= 51 && code <= 67) || code >= 80;
+                let tip = '3월 큐슈(후쿠오카·벳부)는 낮과 아침저녁 일교차가 큽니다. ';
+                if (temp <= 8) tip += '패딩·두꺼운 자켓과 니트 겹쳐 입기를 권합니다. 골프 라운드용 방한 장갑도 있으면 편합니다.';
+                else if (temp <= 13) tip += '중간 두께 자켓·후드티와 긴바지를 준비하세요. 라운드 중에는 바람막이가 특히 유용합니다.';
+                else if (temp <= 18) tip += '얇은 자켓·가디건을 챙기고, 낮에는 긴팔 티로 충분할 수 있습니다. 편한 골프화·운동화를 신으세요.';
+                else tip += '낮에는 가벼운 겉옷으로 가능합니다. 그래도 저녁 온천·야외 이동용 얇은 겉옷은 챙기세요.';
+                if (rainy) tip += ' 비 소식이 있으니 접이식 우산과 모자·여분 양말도 함께 준비하세요.';
+                else tip += ' 맑아도 산간·호수 쪽은 바람이 찰 수 있으니 겉옷을 여분으로 두세요.';
+                tip += ' 온천 수건은 호텔 안내를 따르면 됩니다.';
+                return tip;
+            }
             try {
-                const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=131.20&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTokyo');
-                const data=await res.json(), temp=Math.round(data.current_weather.temperature), code=data.current_weather.weathercode;
-                document.getElementById('weather-temp').textContent=temp+'°';
-                document.getElementById('weather-desc').textContent=code<=3?'맑거나 구름':(code>=51&&code<=67?'비':'흐림');
-                document.getElementById('clothing-desc').textContent=temp>=18?'낮에는 가볍고 아침저녁은 선선합니다. 얇은 겉옷을 챙기세요.':'쌀쌀할 수 있습니다. 겉옷과 편한 운동화를 준비하세요.';
-                const days=['일','월','화','수','목','금','토'];
-                document.getElementById('weekly-forecast').innerHTML=data.daily.time.slice(0,5).map((t,i)=>'<div class="bg-white/15 rounded-xl px-2 py-1 text-center min-w-[52px]"><div>'+(i?' '+days[new Date(t+'T12:00:00').getDay()]:'오늘')+'</div><div class="font-bold">'+Math.round(data.daily.temperature_2m_min[i])+' / '+Math.round(data.daily.temperature_2m_max[i])+'</div></div>').join('');
-            } catch(e) { document.getElementById('weather-desc').textContent='날씨를 불러오지 못했습니다.'; }
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=131.20&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTokyo&forecast_days=5');
+                const data = await res.json();
+                const temp = Math.round(data.current_weather.temperature);
+                const code = data.current_weather.weathercode;
+                const cur = getW(code);
+                document.getElementById('weather-temp').textContent = temp + '°';
+                document.getElementById('weather-desc').textContent = cur.d;
+                if (iconEl) iconEl.innerHTML = '<i class="fa-solid ' + cur.i + ' ' + cur.col + '"></i>';
+                document.getElementById('clothing-desc').textContent = clothingTip(temp, code);
+                const days = ['일','월','화','수','목','금','토'];
+                wEl.innerHTML = data.daily.time.slice(0,5).map((t,i) => {
+                    const d = new Date(t + 'T12:00:00');
+                    const info = getW(data.daily.weathercode[i]);
+                    const label = i === 0 ? '오늘' : ((d.getMonth()+1) + '/' + d.getDate() + '(' + days[d.getDay()] + ')');
+                    return '<div class="flex flex-col items-center bg-white/10 px-2.5 py-2 rounded-xl min-w-[64px] border border-white/20 shrink-0"><span class="text-[10px] font-bold text-blue-100 mb-1">' + label + '</span><i class="fa-solid ' + info.i + ' ' + info.col + ' mb-1"></i><div class="font-bold text-[10px]"><span class="text-blue-100">' + Math.round(data.daily.temperature_2m_min[i]) + '°</span><span class="text-white/40 mx-0.5">/</span><span class="text-rose-200">' + Math.round(data.daily.temperature_2m_max[i]) + '°</span></div></div>';
+                }).join('');
+            } catch (e) {
+                document.getElementById('weather-desc').textContent = '날씨를 불러오지 못했습니다.';
+                if (wEl) wEl.innerHTML = '<p class="text-xs text-rose-200 p-2">예보를 불러오지 못했습니다.</p>';
+            }
         }
         initLiveWidgets();
         initEventDayUI();
