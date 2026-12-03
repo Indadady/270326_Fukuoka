@@ -84,22 +84,29 @@
             .print-header-top img { height: 56px; width: auto; }
             .print-doc-no { font-size: 13px; color: #475569; font-weight: 500; }
             .print-title { text-align: center; font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 14px; letter-spacing: -0.5px; line-height: 1.3; }
-            .print-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; }
-            .print-overview .label { font-weight: 700; color: var(--tm); margin-right: 6px; }
+            .print-overview { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 12px 18px; margin-bottom: 16px; font-size: 14px; }
+            .print-overview > div { display: flex; gap: 8px; align-items: baseline; }
+            .print-overview .label { font-weight: 700; color: var(--tm); white-space: nowrap; }
+            .print-time-flow { margin-bottom: 7px; font-weight: 500; line-height: 1.55; }
+            .print-time-tag { display: inline-block; color: var(--tm); font-weight: 700; margin-right: 6px; }
+            .print-hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px; }
+            .meal-menu { display: flex; flex-direction: column; }
+            .meal-sub { font-size: 13px; margin-top: 2px; color: #475569; }
             .tm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 10px; }
             .tm-table th, .tm-table td { border: 1px solid #1e293b !important; }
             .tm-table th { background: #f8fafc !important; text-align: center; padding: 10px !important; color: #1e293b; font-size: 14.5px; font-weight: 700; }
-            .tm-table td { padding: 10px 12px !important; vertical-align: top; line-height: 1.5; }
+            .tm-table td { padding: 14px 16px !important; vertical-align: top; line-height: 1.55; }
             .tm-table tr, .tm-table td { break-inside: avoid; page-break-inside: avoid; }
             .tm-table tr { border-top: 2px solid #1e293b; }
-            .tm-col-date { width: 11%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; font-size: 13.5px; }
-            .tm-col-meal { width: 14%; text-align: center; vertical-align: middle; }
+            .tm-col-date { width: 14%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; font-size: 13.5px; }
+            .tm-col-meal { width: 16%; text-align: center; vertical-align: middle; }
             .tm-desc-list { list-style: none; margin: 6px 0 0; padding: 0 0 0 2px; }
             .tm-desc-list li { position: relative; padding-left: 14px; margin-bottom: 4px; line-height: 1.5; }
             .tm-desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: var(--tm); }
             .tm-highlight { font-weight: 700; color: #0f172a; }
-            .tm-hotel-info { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #94a3b8; }
-            .meal-wrapper { display: flex; flex-direction: column; gap: 8px; justify-content: center; text-align: left; padding-left: 2px; }
+            .tm-hotel-info { font-size: 14px; font-weight: 700; color: #0f172a; }
+            .tm-hotel-info i { color: var(--tm); margin-right: 6px; }
+            .meal-wrapper { display: flex; flex-direction: column; gap: 12px; justify-content: center; height: 100%; text-align: left; padding-left: 4px; }
             .meal-simple { display: flex; align-items: flex-start; font-size: 14px; color: #1e293b; line-height: 1.4; }
             .meal-simple strong { color: var(--tm); margin-right: 4px; width: 22px; flex-shrink: 0; }
             .print-remarks { font-size: 12.5px; color: #64748b; text-align: right; font-weight: 500; margin: 8px 0 12px; line-height: 1.45; }
@@ -164,24 +171,88 @@
 
     <main>
         <div id="print-area">
-            <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">SPERO · 270326 · 1/2</div></div>
+            <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">문서번호: SPERO-270326-FUK</div></div>
             <div class="print-title">영진골프 일본 큐슈 파크골프 2박 3일 일정표</div>
             <div class="print-overview">
-                <div><span class="label">일정</span> 2027.03.26(금) ~ 03.28(일)</div>
-                <div><span class="label">항공</span> 티웨이항공 TW213 / TW216</div>
-                <div><span class="label">출발</span> 대구국제공항 06:00 집결</div>
-                <div><span class="label">차량</span> 전용버스 전일</div>
+                <div><span class="label">행사기간</span> 2027. 03. 26 (금) ~ 03. 28 (일)</div>
+                <div><span class="label">숙소</span> 그랜드 메르큐어 벳부 베이 또는 동급 · 2박</div>
+                <div><span class="label">이용항공</span> 티웨이항공 TW213 / TW216</div>
             </div>
-            <table class="tm-table"><thead><tr><th class="tm-col-date">일자/지역</th><th>일정</th><th class="tm-col-meal">식사</th></tr></thead><tbody>
-                <tr><td class="tm-col-date">1일차<br>3/26(금)<br>대구<br>후쿠오카<br>벳부</td><td><ul class="tm-desc-list"><li>대구국제공항 06:00 집결 · <strong>TW213</strong> 대구 08:20 출발 / 후쿠오카 09:25 도착</li><li>전용버스 탑승 · 중식(현지식) 후 벳부 이동</li><li><span class="tm-highlight">실상지(짓소지) 파크골프장</span> 1라운드 18홀</li><li>호텔 체크인 · 석식 · 온천</li></ul><div class="tm-hotel-info">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파 또는 동급 · 2인 1실</div></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>불포함</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>호텔</div></div></td></tr>
-                <tr><td class="tm-col-date">2일차<br>3/27(토)<br>벳부<br>유후인</td><td><ul class="tm-desc-list"><li>호텔 조식 후 <span class="tm-highlight">가족여행촌 안심원(아지무) 파크골프장</span> 18홀</li><li>유후인 <span class="tm-highlight">긴린코 · 민예의 거리(유노쓰보 가도 일대)</span></li><li>벳부 <span class="tm-highlight">유노하나 재배지 · 가마도지옥(6지옥)</span></li><li>호텔 석식 · 온천</li></ul><div class="tm-hotel-info">같은 호텔 연박 · 현지 사정에 따라 동급으로 변경 가능</div></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>호텔</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>호텔</div></div></td></tr>
-                <tr><td class="tm-col-date">3일차<br>3/28(일)<br>벳부<br>후쿠오카<br>대구</td><td><ul class="tm-desc-list"><li>호텔 조식 후 <span class="tm-highlight">다자이후 텐만구</span></li><li><span class="tm-highlight">시사이드 모모치 · 후쿠오카타워 전망대</span></li><li>라라포트 후쿠오카 자유시간 · 면세점 1회</li><li><strong>TW216</strong> 후쿠오카 19:25 출발 / 대구 20:30 도착</li></ul></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>호텔</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>현지/기내</div></div></td></tr>
-            </tbody></table>
-            <p class="print-remarks">※ 본 일정은 안내 초안이며 항공사 정책, 당일 공항·도로 및 현지 사정에 따라 달라질 수 있습니다.</p>
-            <div class="print-footer"><div class="print-brand">SPERO WORLD TRAVEL</div><div class="print-manager"><div class="names">스페로투어 대표 정기원 010-8263-2788</div><div class="sub">sperotour.ybtour.co.kr</div></div></div>
+            <table class="tm-table">
+                <thead>
+                    <tr>
+                        <th class="tm-col-date">일자</th>
+                        <th>상세 일정 및 동선</th>
+                        <th class="tm-col-meal">식사</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tm-col-date"><strong>1일차</strong><br>3/26 (금)</td>
+                        <td>
+                            <div class="print-time-flow"><span class="print-time-tag">06:00</span> 대구국제공항 집결 · 출국 수속</div>
+                            <div class="print-time-flow"><span class="print-time-tag">08:20</span> 대구 출발 <span class="tm-highlight">TW213</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">09:25</span> 후쿠오카 도착 · 전용버스 탑승</div>
+                            <div class="print-time-flow"><span class="print-time-tag">중식</span> 현지식</div>
+                            <div class="print-time-flow"><span class="print-time-tag">오후</span> 벳부 이동 · <span class="tm-highlight">실상지(짓소지) 파크골프장</span> 1라운드 18홀</div>
+                            <div class="print-time-flow"><span class="print-time-tag">저녁</span> 호텔 체크인 · 석식 · 온천</div>
+                            <hr class="print-hotel-divider">
+                            <div class="tm-hotel-info"><i class="fa-solid fa-bed"></i> 호텔명 : 그랜드 메르큐어 벳부 베이 리조트 &amp; 스파 또는 동급 · 2인 1실</div>
+                        </td>
+                        <td class="tm-col-meal">
+                            <div class="meal-wrapper">
+                                <div class="meal-simple"><strong>조:</strong><div class="meal-menu">불포함</div></div>
+                                <div class="meal-simple"><strong>중:</strong><div class="meal-menu">현지식</div></div>
+                                <div class="meal-simple"><strong>석:</strong><div class="meal-menu">호텔식</div></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tm-col-date"><strong>2일차</strong><br>3/27 (토)</td>
+                        <td>
+                            <div class="print-time-flow"><span class="print-time-tag">오전</span> 호텔 조식 후 이동</div>
+                            <div class="print-time-flow"><span class="print-time-tag">라운드</span> <span class="tm-highlight">가족여행촌 안심원(아지무) 파크골프장</span> 18홀</div>
+                            <div class="print-time-flow"><span class="print-time-tag">중식</span> 현지식</div>
+                            <div class="print-time-flow"><span class="print-time-tag">오후</span> 유후인 <span class="tm-highlight">긴린코 · 민예의 거리(유노쓰보 가도)</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">이어</span> 벳부 <span class="tm-highlight">유노하나 재배지 · 가마도지옥(6지옥)</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">저녁</span> 호텔 석식 · 온천</div>
+                            <hr class="print-hotel-divider">
+                            <div class="tm-hotel-info"><i class="fa-solid fa-bed"></i> 호텔명 : 그랜드 메르큐어 벳부 베이 리조트 &amp; 스파 또는 동급</div>
+                        </td>
+                        <td class="tm-col-meal">
+                            <div class="meal-wrapper">
+                                <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                                <div class="meal-simple"><strong>중:</strong><div class="meal-menu">현지식</div></div>
+                                <div class="meal-simple"><strong>석:</strong><div class="meal-menu">호텔식</div></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tm-col-date"><strong>3일차</strong><br>3/28 (일)</td>
+                        <td>
+                            <div class="print-time-flow"><span class="print-time-tag">오전</span> 호텔 조식 · 체크아웃 후 이동</div>
+                            <div class="print-time-flow"><span class="print-time-tag">관광</span> <span class="tm-highlight">다자이후 텐만구</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">이어</span> <span class="tm-highlight">시사이드 모모치 · 후쿠오카타워 전망대</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">중식</span> 현지식</div>
+                            <div class="print-time-flow"><span class="print-time-tag">오후</span> 라라포트 후쿠오카 자유시간 · 면세점 1회</div>
+                            <div class="print-time-flow"><span class="print-time-tag">19:25</span> 후쿠오카 출발 <span class="tm-highlight">TW216</span></div>
+                            <div class="print-time-flow"><span class="print-time-tag">20:30</span> 대구 도착</div>
+                        </td>
+                        <td class="tm-col-meal">
+                            <div class="meal-wrapper">
+                                <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                                <div class="meal-simple"><strong>중:</strong><div class="meal-menu">현지식</div></div>
+                                <div class="meal-simple"><strong>석:</strong><div class="meal-menu">현지/기내</div></div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="print-remarks">※ 본 일정은 안내 초안이며, 항공사 정책·당일 공항·도로 및 현지 사정에 따라 달라질 수 있습니다.<br>※ 호텔은 동급으로 변경될 수 있으며, 클럽 렌탈은 포함되지 않습니다.</p>
+            <div class="print-footer"><div class="print-brand">SPERO WORLD TRAVEL · sperotour.ybtour.co.kr</div><div class="print-manager"><div class="names">담당 : 스페로투어 대표 정기원</div><div class="sub">010-8263-2788</div></div></div>
             <div class="print-page-2">
-                <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">SPERO · 270326 · 2/2</div></div>
-                <div class="print-title">해외여행 준비물</div>
+                <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">문서번호: SPERO-270326-FUK · 2/2</div></div>
+                <div class="print-title">해외여행 준비물 · 스마트 가이드북</div>
                 <div class="print-checklist"><h2>□ 출발 전 준비물</h2><div class="print-checklist-grid">
                     <div class="print-check-item"><span class="print-check-box"></span>여권 (잔여 유효기간 6개월 이상)</div><div class="print-check-item"><span class="print-check-box"></span>Visit Japan Web QR 저장</div>
                     <div class="print-check-item"><span class="print-check-box"></span>여행자보험 · 해외 결제 카드 · 소액 현지 통화</div><div class="print-check-item"><span class="print-check-box"></span>3월 겉옷 · 편한 신발 · 우산</div>
@@ -221,11 +292,75 @@
             <div id="day2" class="schedule-pane hidden"><div class="bg-white rounded-3xl border p-6"><p class="text-xs font-bold text-amber-700 mb-1">벳부 → 안심원 → 유후인 → 벳부</p><div class="flex flex-wrap gap-2 text-xs mb-4"><span class="bg-slate-100 px-2 py-1 rounded">조 호텔</span><span class="bg-slate-100 px-2 py-1 rounded">중 현지식</span><span class="bg-slate-100 px-2 py-1 rounded">석 호텔</span></div><div class="relative border-l-2 border-slate-200 ml-3 pl-6 space-y-6"><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><h4 class="font-bold">가족여행촌 안심원 파크골프장 · 18홀</h4><p class="text-sm text-slate-600 mt-1">호텔 조식 후 아지무 지역으로 이동합니다.</p></div><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">긴린코 · 유노쓰보 가도 일대</h4><p class="text-sm text-slate-600 mt-1">호수와 유후인 민예의 거리를 둘러봅니다.</p></div><img src="assets/images/day2-kinrin.jpg" alt="긴린코" class="schedule-thumb"><img src="assets/images/day2-yufuin.jpg" alt="유후인 거리" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">유노하나 재배지 · 가마도지옥(6지옥)</h4><p class="text-sm text-slate-600 mt-1">벳부의 온천 문화를 둘러본 뒤 호텔로 돌아갑니다.</p></div><img src="assets/images/day2-kamado.jpg" alt="가마도지옥" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-tm ring-blue-100"></div><h4 class="font-bold">호텔 석식 · 온천</h4></div></div></div></div>
             <div id="day3" class="schedule-pane hidden"><div class="bg-white rounded-3xl border p-6"><p class="text-xs font-bold text-emerald-700 mb-1">벳부 → 다자이후 → 후쿠오카 → 대구</p><div class="flex flex-wrap gap-2 text-xs mb-4"><span class="bg-slate-100 px-2 py-1 rounded">조 호텔</span><span class="bg-slate-100 px-2 py-1 rounded">중 현지식</span><span class="bg-slate-100 px-2 py-1 rounded">석 현지/기내</span></div><div class="relative border-l-2 border-slate-200 ml-3 pl-6 space-y-6"><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">다자이후 텐만구</h4><p class="text-sm text-slate-600 mt-1">학문의 신을 모신 후쿠오카 대표 신사를 둘러봅니다.</p></div><img src="assets/images/day3-dazaifu.jpg" alt="다자이후 텐만구" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">시사이드 모모치 · 후쿠오카타워 전망대</h4><p class="text-sm text-slate-600 mt-1">해변과 후쿠오카 도심 전경을 만납니다.</p></div><img src="assets/images/day3-momochi.jpg" alt="시사이드 모모치" class="schedule-thumb"><img src="assets/images/day3-tower.jpg" alt="후쿠오카타워" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><h4 class="font-bold">라라포트 자유시간 · 면세점 1회</h4></div><div class="relative"><div class="timeline-dot bg-slate-700 ring-slate-200"></div><h4 class="font-bold">TW216 후쿠오카 19:25 → 대구 20:30</h4><p class="text-sm text-slate-600 mt-1">저녁 식사는 현지 또는 기내 일정에 맞춰 편안하게 준비해 주세요.</p></div></div></div></div>
         </div></section>
-        <section id="hotel" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">숙소</h2><p class="text-sm text-slate-500 mt-2">2인 1실 · 온천 · 현지 사정에 따라 동급 숙소로 변경될 수 있습니다.</p></div><div class="grid md:grid-cols-2 gap-5 items-stretch"><img src="assets/images/hotel.jpg" alt="벳부 베이 호텔 분위기 이미지" class="w-full h-full min-h-[260px] object-cover rounded-3xl border"><div class="rounded-3xl border p-7 bg-slate-50"><p class="text-xs font-bold text-tm mb-2">2박 연박</p><h3 class="font-bold text-xl mb-2">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파</h3><p class="text-sm text-slate-600">Grand Mercure Beppu Bay Resort &amp; Spa 또는 동급</p><p class="text-sm text-slate-600 mt-3">大分県速見郡日出町平道入江1825</p><p class="text-xs text-slate-500 mt-5 leading-relaxed">주소는 참고용이며, 현지 사정에 따라 동급 숙소로 변경될 수 있습니다. 호텔 전경은 추후 교체 가능합니다.</p></div></div></div></section>
+        <section id="hotel" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-tm font-black tracking-widest text-xs uppercase">Accommodation</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">전일정 2박 숙박</h2>
+                    <p class="text-slate-500 text-sm mt-2">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파 또는 동급 · 2인 1실 · 온천</p>
+                </div>
+                <div class="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+                    <div class="grid grid-cols-1 sm:grid-cols-2">
+                        <div class="relative">
+                            <img src="assets/images/hotel-exterior.jpg" alt="그랜드 메르큐어 벳부 베이 전경" class="w-full h-56 sm:h-72 md:h-80 object-cover">
+                            <span class="absolute left-3 bottom-3 bg-slate-900/70 text-white text-xs font-bold px-2.5 py-1 rounded-full">전경</span>
+                        </div>
+                        <div class="relative">
+                            <img src="assets/images/hotel-room.jpg" alt="그랜드 메르큐어 벳부 베이 객실" class="w-full h-56 sm:h-72 md:h-80 object-cover">
+                            <span class="absolute left-3 bottom-3 bg-slate-900/70 text-white text-xs font-bold px-2.5 py-1 rounded-full">객실</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Grand Mercure Beppu Bay Resort &amp; Spa 또는 동급<br>大分県速見郡日出町平道入江1825</p>
+                            <ul class="mt-4 text-sm text-slate-600 space-y-1.5">
+                                <li><i class="fa-solid fa-hotel text-tm w-4"></i> 벳부만 전망 리조트 · 2박 연박</li>
+                                <li><i class="fa-solid fa-hot-tub-person text-tm w-4"></i> 온천 · 호텔 석식</li>
+                                <li><i class="fa-solid fa-bed text-tm w-4"></i> 2인 1실 기준</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-sm text-slate-700 leading-relaxed">
+                                전일정 동일 숙소(또는 동급)에서 투숙합니다. 객실 배정은 현지 안내를 따라 주세요. 호텔 전경·객실 이미지는 참고용이며 실제 배정 객실과 다를 수 있습니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section id="smart-info" class="py-16 bg-slate-50 border-t"><div class="container mx-auto px-4 max-w-6xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">여행 스마트 정보</h2><p class="text-sm text-slate-500 mt-2">날씨와 일본어 회화, 준비물만 간결하게 확인하세요.</p></div><div class="grid md:grid-cols-2 gap-5"><div class="bg-gradient-to-br from-blue-600 to-tm-dark rounded-3xl p-6 text-white"><h3 class="text-sm font-bold text-blue-100 mb-2">후쿠오카 · 벳부 날씨</h3><p id="weather-temp" class="text-5xl font-black">--°</p><p id="weather-desc" class="text-sm mt-1">불러오는 중</p><p id="clothing-desc" class="text-xs mt-4 bg-white/15 rounded-xl p-3">3월 겉옷과 편한 운동화를 준비해 주세요.</p><div id="weekly-forecast" class="flex gap-2 overflow-x-auto no-scrollbar mt-4 text-xs"></div></div><div class="bg-tm rounded-3xl p-6 text-white flex flex-col justify-center items-center text-center"><div class="text-4xl mb-3">🇯🇵</div><h3 class="text-xl font-bold">일본어 회화 카드</h3><p class="text-sm text-blue-100 mt-2 mb-5">식당·이동·도움 요청 문장을 바로 보여 주세요.</p><button onclick="openPhraseModal()" class="bg-white text-tm font-bold px-6 py-3 rounded-xl">회화 카드 열기</button></div></div></div></section>
         <section id="check" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-6"><div class="bg-slate-50 rounded-3xl border p-6"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl">짐 체크</h3><button onclick="resetChecklist()" class="text-xs text-slate-400 underline">초기화</button></div><div id="checklist-container" class="space-y-2"></div></div><div class="bg-yellow-50 rounded-3xl border border-yellow-200 p-6 flex flex-col"><h3 class="font-bold text-xl mb-3 text-yellow-800">메모</h3><textarea id="travel-memo" class="flex-1 min-h-[220px] rounded-2xl border border-yellow-300 p-4 text-sm" placeholder="방 번호나 개인 준비사항을 적어 두세요. 이 기기에 저장됩니다."></textarea></div></div></section>
         <section id="contact" class="py-16 bg-blue-50 border-t"><div class="container mx-auto px-4 max-w-5xl"><h2 class="text-3xl font-bold text-center mb-8">연락</h2><div class="grid md:grid-cols-2 gap-4"><div class="bg-tm text-white rounded-3xl p-7"><div class="bg-slate-950 rounded-2xl px-4 py-3 inline-flex mb-5"><img src="assets/images/spero-logo.png" alt="스페로투어" class="h-12 md:h-14"></div><div class="space-y-3"><div class="contact-row"><span class="contact-badge bg-white/20">대표</span><div><p class="font-bold">정기원</p><a class="text-blue-100 font-bold" href="tel:01082632788">010-8263-2788</a></div></div><div class="contact-row"><span class="contact-badge bg-white/20">홈</span><a class="font-bold underline break-all" href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer">sperotour.ybtour.co.kr</a></div><div class="contact-row"><span class="contact-badge bg-white/20">현지</span><div><p class="font-bold">현지 가이드 · 미정</p><p class="text-sm text-blue-100">출발 전 안내</p></div></div></div></div><div class="bg-white rounded-3xl border p-7"><h3 class="font-bold text-xl text-rose-800 mb-3">주후쿠오카 대한민국 총영사관</h3><a href="tel:+81927710461" class="font-bold">+81-92-771-0461</a><p class="text-sm text-slate-500 mt-1 mb-4">긴급 상황에는 영사콜센터를 이용하세요.</p><p class="text-sm font-bold">영사콜센터 24시간</p><a href="tel:+82232100404" class="text-rose-600 font-bold">+82-2-3210-0404</a></div></div></div></section>
-        <section id="esg" class="py-14 bg-slate-800 text-white no-print"><div class="container mx-auto px-4 max-w-5xl"><div class="flex flex-col md:flex-row gap-8 items-center"><div class="md:w-1/2"><span class="inline-block bg-emerald-600 text-xs font-bold px-3 py-1 rounded-full mb-3">ESG · DIGITAL GUIDE</span><h2 class="text-2xl font-bold mb-2">종이 대신 스마트 가이드북</h2><p class="text-sm text-slate-300">일정, 동선, 준비물과 연락처를 한 화면에서 확인하며 불필요한 인쇄를 줄입니다.</p></div><div class="w-full md:w-1/2"><div class="bg-white/10 rounded-2xl p-6 text-center border border-emerald-400/40"><p class="text-sm text-emerald-300">📊 실시간 가이드북 열람</p><p id="tm-view-count" class="text-3xl font-black mt-2"><span class="tm-view-count-val">-</span><span class="text-sm font-medium">회</span></p></div></div></div></div></section>
+        <section id="esg" class="py-16 bg-slate-800 text-white no-print">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="md:w-5/12 text-center md:text-left">
+                        <span class="inline-block bg-emerald-600 text-white text-xs px-4 py-1.5 rounded-full font-bold mb-4"><i class="fa-solid fa-leaf mr-1"></i> ESG · Eco-Friendly Tour</span>
+                        <h2 class="text-3xl font-bold mb-4 leading-tight">디지털 가이드북으로<br>친환경 여행 문화에 기여합니다</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">종이 일정표 대신 스마트 가이드북을 열어 보시면, 인쇄물을 줄이고 탄소·물 사용을 아끼는 실질적인 디지털 전환(DX)에 함께하시게 됩니다. 아래 실시간 열람 수는 그 참여의 누적 기록입니다.</p>
+                    </div>
+                    <div class="md:w-7/12 grid grid-cols-2 gap-4 w-full">
+                        <div class="bg-white/10 rounded-3xl p-6 border border-white/20 text-center">
+                            <p class="text-emerald-300 text-xs font-bold mb-2">종이 절감</p>
+                            <p class="text-3xl font-black">40<span class="text-sm ml-1">장</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-3xl p-6 border border-white/20 text-center">
+                            <p class="text-sky-300 text-xs font-bold mb-2">탄소 감소</p>
+                            <p class="text-3xl font-black">0.19<span class="text-sm ml-1">kg</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-3xl p-6 border border-white/20 text-center">
+                            <p class="text-teal-300 text-xs font-bold mb-2">물 절약</p>
+                            <p class="text-3xl font-black">375<span class="text-sm ml-1">L</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-3xl p-6 border border-emerald-400/50 text-center">
+                            <p class="text-amber-200 text-xs font-bold mb-2">📊 실시간 가이드북 열람</p>
+                            <p class="text-3xl font-black"><span class="tm-view-count-val">-</span><span class="text-sm ml-1">회</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
     <footer class="bg-slate-100 pt-10 pb-24 md:pb-10 no-print border-t px-4"><div class="max-w-5xl mx-auto w-full"><div class="bg-white border border-rose-200 rounded-2xl p-5 text-xs text-slate-600 leading-relaxed text-center mb-5">본 스마트 가이드북은 (주)투어메이커의 고유 지적재산입니다. <span class="tm-client-name">영진골프</span> 전용 제안서·스마트 가이드북이며, 외부 유출 시 접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-bold text-rose-700">-</span>회)가 자동 기록됩니다.</div><div class="bg-white rounded-3xl border p-7 text-center"><div class="inline-flex bg-slate-950 rounded-2xl px-3 py-2 mb-3"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></div><p class="text-sm font-bold text-slate-700">SPERO WORLD TRAVEL · 대표 정기원</p><a href="tel:01082632788" class="text-tm font-bold">010-8263-2788</a><span class="text-slate-300 mx-2">·</span><a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" class="text-tm font-bold underline">공식 홈페이지</a><p class="text-xs text-slate-500 mt-4">해외여행 · 국내여행 · 골프여행 · 맞춤형 여행</p><p class="text-sm font-bold text-slate-700 mt-3">항상 스페로투어를 이용해 주셔서 감사합니다.</p></div></div></footer>
 
