@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="tm-copyright" content="C-2026-059022">
+    <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영진골프 큐슈 파크골프 가이드북</title>
+    <meta name="description" content="영진골프 일본 큐슈 파크골프 2박 3일 안내 초안 · 티웨이항공 · 벳부 온천과 후쿠오카 여행">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indadady.github.io/270326_Fukuoka/">
+    <meta property="og:title" content="영진골프 큐슈 파크골프 가이드북">
+    <meta property="og:description" content="2027.03.26(금)~03.28(일) · 티웨이항공 · 큐슈 파크골프 2박 3일 안내 초안">
+    <meta property="og:image" content="https://indadady.github.io/270326_Fukuoka/assets/images/og-thumb.jpg">
+    <meta property="og:image:alt" content="일본 큐슈 여행 대표 전경">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1272">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{tm:'#0D61B1','tm-dark':'#0A4A8A'}}}}</script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root { --tm:#0D61B1; --tm-dark:#0A4A8A; }
+        body.tm-secure-select { -webkit-user-select:none; user-select:none; }
+        body.tm-secure-select input, body.tm-secure-select textarea, body.tm-secure-select [contenteditable="true"] { -webkit-user-select:text; user-select:text; }
+        .shake { animation:shake .4s ease-in-out; } @keyframes shake { 0%,100%{transform:translateX(0)} 25%,75%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
+        body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; }
+        .hero-bg { background: linear-gradient(rgba(15,23,42,.45), rgba(10,74,138,.76)), url('assets/images/hero.jpg'); background-size: cover; background-position: center 40%; background-attachment: fixed; }
+        @media(max-width:768px){ .hero-bg { background-attachment: scroll; } }
+        #map-wrap { position: relative; z-index: 0; }
+        #map { height: 440px; width: 100%; border-radius: 1rem; z-index: 10; }
+        @media(min-width:1024px){ #map { height: 560px; } }
+        .leaflet-control-zoom { display: none !important; }
+        .leaflet-maplibre-gl { z-index: 0 !important; }
+        #map-distance { position: absolute; top: 12px; right: 12px; z-index: 450; min-width: 8rem; max-width: min(52vw, 13rem); text-align: right; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-radius: 14px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(15,23,42,.14); border: 1px solid rgba(148,163,184,.35); pointer-events: none; }
+        #map-distance-time { white-space: pre-line; }
+        .map-zoom-btns { position: absolute; left: 12px; bottom: 14px; z-index: 450; display: flex; flex-direction: column; gap: 6px; }
+        .map-zoom-btns button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+        .custom-icon { background: transparent; border: none; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
+        .map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 2px solid #fff; box-shadow: 0 8px 16px rgba(15,23,42,.18); }
+        .map-pin-label { margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a; font-size: 10px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(15,23,42,.12); }
+        .map-bus { font-size: 22px; line-height: 1; filter: drop-shadow(0 4px 8px rgba(15,23,42,.35)); transform-origin: center center; display: inline-block; }
+        .leaflet-tooltip { font-family: 'Noto Sans KR', sans-serif !important; font-weight: 700 !important; border-radius: 8px !important; border: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        section { scroll-margin-top: 88px; }
+        body.event-day section { scroll-margin-top: 148px; }
+        .brand-logo { height: 2.25rem; width: auto; object-fit: contain; }
+        @media(min-width:768px){ .brand-logo { height: 2.6rem; } }
+        .timeline-dot { position: absolute; left: -25px; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tw-ring-color); background-color: var(--tw-bg-color); }
+        @media(max-width:1023px){ .timeline-dot { left: -20px; width: 14px; height: 14px; } }
+        .schedule-media { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+        @media(min-width:768px){ .schedule-media { flex-direction: row; align-items: flex-start; gap: 1rem; } .schedule-media .schedule-desc { flex: 1; min-width: 0; } }
+        .schedule-thumb { display: block; width: 100%; max-width: 12rem; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; border: 1px solid #e2e8f0; }
+        .contact-row { display: flex; align-items: center; gap: .75rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: .75rem; padding: .875rem 1rem; }
+        .contact-badge { flex-shrink: 0; width: 3rem; text-align: center; font-size: .65rem; font-weight: 800; padding: .35rem .25rem; border-radius: .5rem; }
+        #event-day-bar { background: #fff; border-bottom: 1px solid #e2e8f0; }
+        @media screen { #print-area { display: none !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 10mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { background: #fff !important; color: #1e293b !important; height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+            main { margin: 0 !important; padding: 0 !important; }
+            header, footer, section:not(#print-area), .no-print, #toast, #phrase-modal, #custom-confirm { display: none !important; }
+            #print-area { display: block !important; width: 100%; font-family: 'Noto Sans KR', sans-serif; color: #1e293b; line-height: 1.5; }
+            .print-page-2 { break-before: page; page-break-before: always; }
+            .print-header-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--tm); padding-bottom: 12px; margin-bottom: 16px; }
+            .print-header-top img { height: 42px; width: auto; }
+            .print-doc-no { font-size: 13px; color: #475569; font-weight: 500; }
+            .print-title { text-align: center; font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 14px; letter-spacing: -0.5px; line-height: 1.3; }
+            .print-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; }
+            .print-overview .label { font-weight: 700; color: var(--tm); margin-right: 6px; }
+            .tm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 10px; }
+            .tm-table th, .tm-table td { border: 1px solid #1e293b !important; }
+            .tm-table th { background: #f8fafc !important; text-align: center; padding: 10px !important; color: #1e293b; font-size: 14.5px; font-weight: 700; }
+            .tm-table td { padding: 10px 12px !important; vertical-align: top; line-height: 1.5; }
+            .tm-table tr, .tm-table td { break-inside: avoid; page-break-inside: avoid; }
+            .tm-table tr { border-top: 2px solid #1e293b; }
+            .tm-col-date { width: 11%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; font-size: 13.5px; }
+            .tm-col-meal { width: 14%; text-align: center; vertical-align: middle; }
+            .tm-desc-list { list-style: none; margin: 6px 0 0; padding: 0 0 0 2px; }
+            .tm-desc-list li { position: relative; padding-left: 14px; margin-bottom: 4px; line-height: 1.5; }
+            .tm-desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: var(--tm); }
+            .tm-highlight { font-weight: 700; color: #0f172a; }
+            .tm-hotel-info { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #94a3b8; }
+            .meal-wrapper { display: flex; flex-direction: column; gap: 8px; justify-content: center; text-align: left; padding-left: 2px; }
+            .meal-simple { display: flex; align-items: flex-start; font-size: 14px; color: #1e293b; line-height: 1.4; }
+            .meal-simple strong { color: var(--tm); margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .print-remarks { font-size: 12.5px; color: #64748b; text-align: right; font-weight: 500; margin: 8px 0 12px; line-height: 1.45; }
+            .print-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 8px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+            .print-brand { font-size: 12.5px; color: #475569; }
+            .print-manager { text-align: right; border-left: 3px solid var(--tm); padding-left: 12px; }
+            .print-manager .names { color: #0f172a; font-weight: 700; font-size: 15px; }
+            .print-manager .sub { font-size: 12.5px; color: #475569; margin-top: 3px; }
+            .print-box { border: 2px solid #1e293b; border-radius: 6px; padding: 12px 14px; margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+            .print-box h3 { color: var(--tm); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+            .print-checklist { border: 2px solid #1e293b; border-radius: 6px; padding: 12px 14px; margin-bottom: 4px; }
+            .print-checklist h2 { font-size: 15px; font-weight: 700; color: var(--tm); margin: 0 0 10px; }
+            .print-checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; font-size: 14px; font-weight: 500; }
+            .print-check-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+            .print-check-box { width: 14px; height: 14px; border: 1.5px solid var(--tm); border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+            .print-qr-box { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border: 2px solid #1e293b; border-radius: 6px; margin-top: 12px; }
+            .print-qr-box img { width: 108px; height: 108px; border: 1px solid #1e293b; background: #fff; }
+            .print-qr-box strong { display: block; color: var(--tm); font-size: 15px; margin-bottom: 4px; }
+            .print-qr-box p { font-size: 13.5px; line-height: 1.5; margin: 0; }
+            .print-qr-box .qr-url { color: #475569; font-size: 12.5px; margin-top: 6px; word-break: break-all; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 tm-secure-select">
+    <div id="guidebook-lock-modal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-slate-900/90 backdrop-blur-md px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="guidebook-lock-title">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 md:p-8 shadow-2xl text-center border border-slate-100">
+            <div class="w-16 h-16 bg-blue-50 text-tm rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-solid fa-lock"></i></div>
+            <h3 id="guidebook-lock-title" class="text-xl font-bold text-slate-800 mb-1">보안 접속 인증</h3>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">본 가이드북은 저작권·무단도용 방지를 위해<br>출발 2주 전까지 비밀번호 인증이 필요합니다.<span class="text-xs font-bold text-tm mt-2 block">💡 힌트: 출발일 MM월DD일 → MMDD (예: 01월01일 → 0101)</span></p>
+            <input type="password" id="lock-password-input" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비밀번호 4자리 입력" class="w-full text-center tracking-widest text-lg font-bold border-2 border-slate-200 focus:border-tm rounded-2xl px-4 py-3 outline-none">
+            <button type="button" onclick="verifyGuidebookPassword()" class="w-full bg-tm hover:bg-tm-dark text-white font-bold py-3.5 rounded-2xl shadow-md mt-3">가이드북 입장하기</button>
+            <p id="lock-error-msg" class="text-xs text-rose-600 font-bold mt-3 hidden">비밀번호가 일치하지 않습니다.</p>
+        </div>
+    </div>
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 no-print">
+        <nav class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" title="스페로투어" class="inline-flex items-center"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo"></a>
+                <span id="d-day-badge" class="bg-tm text-white text-[10px] px-2.5 py-1 rounded-full font-bold shadow-sm">일정 계산중</span>
+            </div>
+            <div class="flex-1 overflow-x-auto no-scrollbar ml-3 md:ml-6">
+                <div class="flex items-center space-x-1 whitespace-nowrap pr-4 text-sm">
+                    <a href="#home" class="px-3 py-2 font-bold text-slate-600 hover:text-tm rounded-lg">홈</a>
+                    <a href="#highlights" class="px-3 py-2 font-bold text-tm rounded-lg">핵심</a>
+                    <a href="#flight" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">항공</a>
+                    <a href="#seat-checkin" class="px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
+                    <a href="#map-section" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">동선</a>
+                    <a href="#schedule" class="px-3 py-2 font-bold text-tm rounded-lg">상세일정</a>
+                    <a href="#hotel" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">호텔</a>
+                    <a href="#contact" class="px-3 py-2 font-bold text-red-600 rounded-lg">연락망</a>
+                </div>
+            </div>
+            <button type="button" onclick="shareLink()" class="p-2 text-slate-500 hover:text-tm shrink-0" title="공유"><i class="fa-solid fa-share-nodes text-xl"></i></button>
+        </nav>
+    </header>
+    <div id="event-day-bar" class="hidden no-print">
+        <div class="container mx-auto px-4 py-2.5 flex gap-2">
+            <button type="button" onclick="goToTodaySchedule()" class="flex-1 bg-tm text-white text-sm font-bold py-2.5 rounded-xl shadow-sm">오늘의 일정</button>
+            <button type="button" onclick="goToTodayRoute()" class="flex-1 bg-white text-tm border border-tm text-sm font-bold py-2.5 rounded-xl">당일 동선</button>
+        </div>
+    </div>
+
+    <main>
+        <div id="print-area">
+            <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">SPERO · 270326 · 1/2</div></div>
+            <div class="print-title">영진골프 일본 큐슈 파크골프 2박 3일 일정표</div>
+            <div class="print-overview">
+                <div><span class="label">일정</span> 2027.03.26(금) ~ 03.28(일)</div>
+                <div><span class="label">항공</span> 티웨이항공 TW213 / TW216</div>
+                <div><span class="label">출발</span> 대구국제공항 06:00 집결</div>
+                <div><span class="label">차량</span> 전용버스 전일</div>
+            </div>
+            <table class="tm-table"><thead><tr><th class="tm-col-date">일자/지역</th><th>일정</th><th class="tm-col-meal">식사</th></tr></thead><tbody>
+                <tr><td class="tm-col-date">1일차<br>3/26(금)<br>대구<br>후쿠오카<br>벳부</td><td><ul class="tm-desc-list"><li>대구국제공항 06:00 집결 · <strong>TW213</strong> 대구 08:20 출발 / 후쿠오카 09:25 도착</li><li>전용버스 탑승 · 중식(현지식) 후 벳부 이동</li><li><span class="tm-highlight">실상지(짓소지) 파크골프장</span> 1라운드 18홀</li><li>호텔 체크인 · 석식 · 온천</li></ul><div class="tm-hotel-info">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파 또는 동급 · 2인 1실</div></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>불포함</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>호텔</div></div></td></tr>
+                <tr><td class="tm-col-date">2일차<br>3/27(토)<br>벳부<br>유후인</td><td><ul class="tm-desc-list"><li>호텔 조식 후 <span class="tm-highlight">가족여행촌 안심원(아지무) 파크골프장</span> 18홀</li><li>유후인 <span class="tm-highlight">긴린코 · 민예의 거리(유노쓰보 가도 일대)</span></li><li>벳부 <span class="tm-highlight">유노하나 재배지 · 가마도지옥(6지옥)</span></li><li>호텔 석식 · 온천</li></ul><div class="tm-hotel-info">같은 호텔 연박 · 현지 사정에 따라 동급으로 변경 가능</div></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>호텔</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>호텔</div></div></td></tr>
+                <tr><td class="tm-col-date">3일차<br>3/28(일)<br>벳부<br>후쿠오카<br>대구</td><td><ul class="tm-desc-list"><li>호텔 조식 후 <span class="tm-highlight">다자이후 텐만구</span></li><li><span class="tm-highlight">시사이드 모모치 · 후쿠오카타워 전망대</span></li><li>라라포트 후쿠오카 자유시간 · 면세점 1회</li><li><strong>TW216</strong> 후쿠오카 19:25 출발 / 대구 20:30 도착</li></ul></td><td class="tm-col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조</strong>호텔</div><div class="meal-simple"><strong>중</strong>현지식</div><div class="meal-simple"><strong>석</strong>현지/기내</div></div></td></tr>
+            </tbody></table>
+            <p class="print-remarks">※ 본 일정은 안내 초안이며 항공사 정책, 당일 공항·도로 및 현지 사정에 따라 달라질 수 있습니다.</p>
+            <div class="print-footer"><div class="print-brand">SPERO WORLD TRAVEL</div><div class="print-manager"><div class="names">스페로투어 대표 정기원 010-8263-2788</div><div class="sub">sperotour.ybtour.co.kr</div></div></div>
+            <div class="print-page-2">
+                <div class="print-header-top"><img src="assets/images/spero-logo.png" alt="스페로투어"><div class="print-doc-no">SPERO · 270326 · 2/2</div></div>
+                <div class="print-title">해외여행 준비물</div>
+                <div class="print-checklist"><h2>□ 출발 전 준비물</h2><div class="print-checklist-grid">
+                    <div class="print-check-item"><span class="print-check-box"></span>여권 (잔여 유효기간 6개월 이상)</div><div class="print-check-item"><span class="print-check-box"></span>Visit Japan Web QR 저장</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>여행자보험 · 해외 결제 카드 · 소액 현지 통화</div><div class="print-check-item"><span class="print-check-box"></span>3월 겉옷 · 편한 신발 · 우산</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>상비약 · 개인 세면도구</div><div class="print-check-item"><span class="print-check-box"></span>충전기 · 보조배터리</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>파크골프 클럽 (렌탈 불포함)</div><div class="print-check-item"><span class="print-check-box"></span>운동복 · 모자 · 여분 양말</div>
+                </div></div>
+                <div class="print-box"><h3>좌석 · 체크인 · 보조배터리</h3><p>항공권 발권(E-티켓 발행) 완료 후 티웨이항공 온라인 체크인을 이용할 수 있습니다. 국제선은 출발 24시간 전부터 1시간 전까지이며 대구 출발편과 후쿠오카 출발편 모두 가능합니다. 보조배터리·전자담배는 위탁과 기내 사용·충전, 선반 보관이 불가합니다. 단자를 절연하고 투명 비닐백에 개별 보관해 주세요.</p></div>
+                <div class="print-qr-box"><img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR"><div><strong>스마트 가이드북 바로가기</strong><p>스마트폰으로 스캔하면 스마트 가이드북을 열 수 있습니다.</p><p class="qr-url">https://indadady.github.io/270326_Fukuoka/</p></div></div>
+                <div class="print-footer"><div class="print-brand">SPERO WORLD TRAVEL</div><div class="print-manager"><div class="names">스페로투어 대표 정기원 010-8263-2788</div></div></div>
+            </div>
+        </div>
+
+        <section id="home" class="hero-bg min-h-[72vh] flex items-center justify-center text-center px-4">
+            <div class="text-white z-10 w-full max-w-4xl py-16"><span class="bg-white/20 backdrop-blur-md px-5 py-2 rounded-full text-sm font-bold mb-6 inline-block border border-white/30">영진골프 · 안내 초안</span><h1 class="text-4xl md:text-6xl font-bold mb-5 font-[Nanum_Myeongjo] leading-tight">일본 큐슈<br><span class="text-blue-200">파크골프 2박 3일</span></h1><p id="hero-date" class="text-base md:text-lg text-slate-100 font-medium bg-black/40 inline-block px-6 py-2.5 rounded-2xl">2027.03.26(금) ~ 03.28(일) · 티웨이항공 · 대구 출발</p><div class="mt-8"><a href="#highlights" class="text-white/80"><i class="fa-solid fa-chevron-down text-2xl"></i></a></div></div>
+        </section>
+        <section id="highlights" class="py-16 bg-white -mt-8 rounded-t-3xl relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,.06)]"><div class="container mx-auto px-4 max-w-6xl"><div class="text-center mb-10"><span class="text-tm font-black tracking-widest text-xs bg-blue-50 px-4 py-1.5 rounded-full">SPERO WORLD TRAVEL</span><h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">파크골프와 온천, 큐슈의 봄</h2><p class="text-sm text-slate-500 mt-2">두 곳의 파크골프장과 벳부 온천, 유후인·후쿠오카 명소를 한 번에 만납니다.</p></div><div class="grid md:grid-cols-3 gap-5">
+            <article class="bg-blue-50/60 p-7 rounded-3xl border border-blue-100"><div class="text-3xl mb-3">⛳</div><h3 class="text-lg font-bold mb-2">파크골프 두 라운드</h3><p class="text-slate-600 text-sm leading-relaxed">실상지 파크골프장과 가족여행촌 안심원에서 각각 18홀을 즐깁니다. 클럽 렌탈은 포함되지 않습니다.</p></article>
+            <article class="bg-blue-50/60 p-7 rounded-3xl border border-blue-100"><div class="text-3xl mb-3">♨️</div><h3 class="text-lg font-bold mb-2">벳부 온천 연박</h3><p class="text-slate-600 text-sm leading-relaxed">그랜드 메르큐어 벳부 베이 리조트 또는 동급에서 머물며 저녁 식사와 온천으로 하루를 마무리합니다.</p></article>
+            <article class="bg-blue-50/60 p-7 rounded-3xl border border-blue-100"><div class="text-3xl mb-3">🌸</div><h3 class="text-lg font-bold mb-2">유후인과 후쿠오카</h3><p class="text-slate-600 text-sm leading-relaxed">긴린코, 유노쓰보 가도, 다자이후, 시사이드 모모치, 후쿠오카타워와 라라포트를 둘러봅니다.</p></article>
+        </div></div></section>
+        <section id="flight" class="py-16 bg-slate-50 border-t"><div class="container mx-auto px-4 max-w-5xl"><div class="text-center mb-8"><span class="text-tm font-black text-xs tracking-widest">T'WAY AIR</span><h2 class="text-3xl font-bold mt-2">티웨이항공 이용 편</h2><p class="text-sm text-slate-500 mt-2">편명과 시각은 안내 초안 기준이며 항공사 사정에 따라 달라질 수 있습니다.</p></div><div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl border p-6 shadow-sm"><p class="text-xs font-bold text-sky-700 mb-2">가는 편 · 3/26(금)</p><h3 class="text-2xl font-black">TW213</h3><p class="mt-3 font-bold">대구 08:20 → 후쿠오카 09:25</p><p class="text-sm text-slate-500 mt-2">대구국제공항 06:00 집결 후 출국 수속</p></div>
+            <div class="bg-white rounded-3xl border p-6 shadow-sm"><p class="text-xs font-bold text-indigo-700 mb-2">오는 편 · 3/28(일)</p><h3 class="text-2xl font-black">TW216</h3><p class="mt-3 font-bold">후쿠오카 19:25 → 대구 20:30</p><p class="text-sm text-slate-500 mt-2">후쿠오카공항 국제선 출발</p></div>
+        </div></div></section>
+        <section id="seat-checkin" class="py-16 bg-sky-50/70 border-t border-sky-100"><div class="container mx-auto px-4 max-w-5xl"><div class="text-center mb-8"><span class="inline-block bg-tm text-white text-xs px-3 py-1 rounded-full font-bold mb-3">T'WAY · SEAT &amp; CHECK-IN</span><h2 class="text-2xl md:text-3xl font-bold">사전좌석 · 온라인 체크인</h2><p class="text-slate-600 mt-2 text-sm">항공권 발권(E-티켓 발행) 완료 후 이용합니다. 무료 온라인 체크인과 공항 인접 좌석 요청을 중심으로 안내합니다.</p></div>
+            <div class="bg-white rounded-3xl shadow-sm border border-sky-100 p-6 md:p-8 mb-6"><ol class="space-y-6 text-sm text-slate-600">
+                <li class="flex gap-4"><span class="bg-sky-100 text-sky-800 w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">1</span><div><p class="font-bold text-slate-800">티웨이항공 온라인 체크인 <span class="inline-block mt-1 text-xs text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">출발 24시간 전 ~ 1시간 전</span></p><p class="mt-1">예약 정보로 조회한 뒤 체크인 단계에서 이용 가능한 무료 좌석을 선택할 수 있습니다.</p></div></li>
+                <li class="flex gap-4"><span class="bg-sky-100 text-sky-800 w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">2</span><div><p class="font-bold text-slate-800">가는 편 TW213 · 대구 → 후쿠오카 <span class="inline-block mt-1 text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">온라인 체크인 가능</span></p><p class="mt-1">공항 카운터 이용 시 일행 여권을 함께 제시하고 인접 좌석 배정을 요청할 수 있습니다.</p></div></li>
+                <li class="flex gap-4"><span class="bg-sky-100 text-sky-800 w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">3</span><div><p class="font-bold text-slate-800">오는 편 TW216 · 후쿠오카 → 대구 <span class="inline-block mt-1 text-xs text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">일본 출발편도 가능</span></p><p class="mt-1">후쿠오카 출발편도 온라인 체크인을 지원합니다. 위탁 수하물이 있으면 공항 카운터 절차를 함께 진행해 주세요.</p></div></li>
+            </ol><a href="https://www.twayair.com/app/reservation/searchCheckinItinerary" target="_blank" rel="noopener noreferrer" class="inline-flex mt-6 items-center gap-2 bg-tm text-white font-bold px-5 py-3 rounded-xl text-sm">티웨이항공 온라인 체크인</a></div>
+            <div class="bg-white rounded-3xl border border-sky-100 p-6 md:p-8"><h3 class="font-bold text-lg mb-3">보조배터리 · 전자담배</h3><ul class="text-sm text-slate-600 space-y-2 leading-relaxed"><li>기내 사용·충전 금지, 위탁 수하물 절대 금지입니다.</li><li>기내 선반에 보관하지 말고 직접 휴대하거나 앞좌석 주머니에 둡니다.</li><li>단자에 절연테이프를 붙이고 투명 비닐백에 하나씩 보관합니다. 전자담배는 전원을 끕니다.</li><li>1인 최대 2개, 160Wh 초과 제품은 운송할 수 없습니다. 100Wh 초과~160Wh 이하는 체크인 카운터 승인이 필요합니다. 파손·리콜 제품은 반입할 수 없습니다.</li></ul></div>
+            <p class="text-center text-xs text-slate-500 mt-5">항공사 정책과 당일 공항 사정에 따라 달라질 수 있습니다.</p>
+        </div></section>
+        <section id="map-section" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-6xl"><div class="text-center mb-6"><span class="text-tm font-black tracking-widest text-xs">ROUTE</span><h2 class="text-3xl font-bold mt-2">2박 3일 동선</h2><p class="text-sm text-slate-500 mt-2">항공은 점선, 차량은 실제 도로를 따라 순서대로 재생됩니다.</p></div><div class="flex gap-2 overflow-x-auto no-scrollbar justify-center mb-4"><button id="btn-map-all" class="map-btn px-4 py-2 rounded-full border text-sm font-bold" onclick="filterMap('all')">전체</button><button id="btn-map-day1" class="map-btn px-4 py-2 rounded-full border text-sm font-bold" onclick="filterMap('day1')">1일차</button><button id="btn-map-day2" class="map-btn px-4 py-2 rounded-full border text-sm font-bold" onclick="filterMap('day2')">2일차</button><button id="btn-map-day3" class="map-btn px-4 py-2 rounded-full border text-sm font-bold" onclick="filterMap('day3')">3일차</button></div><div id="map-wrap" class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white"><div id="map"></div><div id="map-distance" class="hidden"><p class="text-[10px] font-bold text-slate-400">대략 이동</p><p id="map-distance-leg" class="font-bold text-xs"></p><p id="map-distance-time" class="font-black text-sm text-tm"></p><p id="map-distance-km" class="text-[10px] font-bold text-slate-500"></p></div><div class="map-zoom-btns"><button onclick="mapZoom(1)" aria-label="줌인">+</button><button onclick="mapZoom(-1)" aria-label="줌아웃">−</button></div></div><p id="map-hint" class="text-center text-xs text-slate-500 mt-3"></p><p class="text-center text-xs text-slate-400 mt-2">도로·현지 사정에 따라 실제 이동 경로는 달라질 수 있습니다.</p></div></section>
+        <section id="schedule" class="py-16 bg-slate-50 border-t"><div class="container mx-auto px-4 max-w-4xl"><div class="text-center mb-6"><div class="flex items-start justify-center gap-3 flex-wrap"><h2 class="text-3xl font-bold">상세 일정</h2><div class="no-print text-center"><button onclick="handlePrint()" class="inline-flex items-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button><p class="md:hidden text-xs text-slate-500 mt-2 leading-relaxed">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p></div></div><p class="text-sm text-slate-500 mt-3">안내 초안 · 이동 순서와 시간은 현지 사정에 따라 달라질 수 있습니다.</p></div><div class="flex gap-2 overflow-x-auto no-scrollbar justify-center mb-6"><button class="sched-tab px-4 py-2 rounded-full text-sm font-bold border" data-day="day1" onclick="openSchedule('day1')">3/26 1일차</button><button class="sched-tab px-4 py-2 rounded-full text-sm font-bold border" data-day="day2" onclick="openSchedule('day2')">3/27 2일차</button><button class="sched-tab px-4 py-2 rounded-full text-sm font-bold border" data-day="day3" onclick="openSchedule('day3')">3/28 3일차</button></div>
+            <div id="day1" class="schedule-pane"><div class="bg-white rounded-3xl border p-6"><p class="text-xs font-bold text-sky-700 mb-1">대구 → 후쿠오카 → 벳부</p><div class="flex flex-wrap gap-2 text-xs mb-4"><span class="bg-slate-100 px-2 py-1 rounded">조 불포함</span><span class="bg-slate-100 px-2 py-1 rounded">중 현지식</span><span class="bg-slate-100 px-2 py-1 rounded">석 호텔</span></div><div class="relative border-l-2 border-slate-200 ml-3 pl-6 space-y-6"><div class="relative"><div class="timeline-dot bg-slate-700 ring-slate-200"></div><h4 class="font-bold">대구국제공항 집결 · TW213</h4><p class="text-sm text-slate-600 mt-1">06:00 집결 후 08:20 출발, 후쿠오카 09:25 도착. 전용버스로 이동합니다.</p></div><div class="relative"><div class="timeline-dot bg-sky-500 ring-sky-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">실상지(짓소지) 파크골프장 · 18홀</h4><p class="text-sm text-slate-600 mt-1">중식 후 벳부로 이동해 첫 라운드를 즐깁니다. 클럽 렌탈은 포함되지 않습니다.</p></div><img src="assets/images/day1-jissoji.jpg" alt="실상지 파크골프장" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-tm ring-blue-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">호텔 체크인 · 석식 · 온천</h4><p class="text-sm text-slate-600 mt-1">그랜드 메르큐어 벳부 베이 리조트 또는 동급.</p></div><img src="assets/images/day1-beppu.jpg" alt="벳부 온천 풍경" class="schedule-thumb"></div></div></div></div></div>
+            <div id="day2" class="schedule-pane hidden"><div class="bg-white rounded-3xl border p-6"><p class="text-xs font-bold text-amber-700 mb-1">벳부 → 안심원 → 유후인 → 벳부</p><div class="flex flex-wrap gap-2 text-xs mb-4"><span class="bg-slate-100 px-2 py-1 rounded">조 호텔</span><span class="bg-slate-100 px-2 py-1 rounded">중 현지식</span><span class="bg-slate-100 px-2 py-1 rounded">석 호텔</span></div><div class="relative border-l-2 border-slate-200 ml-3 pl-6 space-y-6"><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><h4 class="font-bold">가족여행촌 안심원 파크골프장 · 18홀</h4><p class="text-sm text-slate-600 mt-1">호텔 조식 후 아지무 지역으로 이동합니다.</p></div><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">긴린코 · 유노쓰보 가도 일대</h4><p class="text-sm text-slate-600 mt-1">호수와 유후인 민예의 거리를 둘러봅니다.</p></div><img src="assets/images/day2-kinrin.jpg" alt="긴린코" class="schedule-thumb"><img src="assets/images/day2-yufuin.jpg" alt="유후인 거리" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-amber-500 ring-amber-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">유노하나 재배지 · 가마도지옥(6지옥)</h4><p class="text-sm text-slate-600 mt-1">벳부의 온천 문화를 둘러본 뒤 호텔로 돌아갑니다.</p></div><img src="assets/images/day2-kamado.jpg" alt="가마도지옥" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-tm ring-blue-100"></div><h4 class="font-bold">호텔 석식 · 온천</h4></div></div></div></div>
+            <div id="day3" class="schedule-pane hidden"><div class="bg-white rounded-3xl border p-6"><p class="text-xs font-bold text-emerald-700 mb-1">벳부 → 다자이후 → 후쿠오카 → 대구</p><div class="flex flex-wrap gap-2 text-xs mb-4"><span class="bg-slate-100 px-2 py-1 rounded">조 호텔</span><span class="bg-slate-100 px-2 py-1 rounded">중 현지식</span><span class="bg-slate-100 px-2 py-1 rounded">석 현지/기내</span></div><div class="relative border-l-2 border-slate-200 ml-3 pl-6 space-y-6"><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">다자이후 텐만구</h4><p class="text-sm text-slate-600 mt-1">학문의 신을 모신 후쿠오카 대표 신사를 둘러봅니다.</p></div><img src="assets/images/day3-dazaifu.jpg" alt="다자이후 텐만구" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><div class="schedule-media"><div class="schedule-desc"><h4 class="font-bold">시사이드 모모치 · 후쿠오카타워 전망대</h4><p class="text-sm text-slate-600 mt-1">해변과 후쿠오카 도심 전경을 만납니다.</p></div><img src="assets/images/day3-momochi.jpg" alt="시사이드 모모치" class="schedule-thumb"><img src="assets/images/day3-tower.jpg" alt="후쿠오카타워" class="schedule-thumb"></div></div><div class="relative"><div class="timeline-dot bg-emerald-500 ring-emerald-100"></div><h4 class="font-bold">라라포트 자유시간 · 면세점 1회</h4></div><div class="relative"><div class="timeline-dot bg-slate-700 ring-slate-200"></div><h4 class="font-bold">TW216 후쿠오카 19:25 → 대구 20:30</h4><p class="text-sm text-slate-600 mt-1">저녁 식사는 현지 또는 기내 일정에 맞춰 편안하게 준비해 주세요.</p></div></div></div></div>
+        </div></section>
+        <section id="hotel" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">숙소</h2><p class="text-sm text-slate-500 mt-2">2인 1실 · 온천 · 현지 사정에 따라 동급 숙소로 변경될 수 있습니다.</p></div><div class="grid md:grid-cols-2 gap-5 items-stretch"><img src="assets/images/hotel.jpg" alt="벳부 베이 호텔 분위기 이미지" class="w-full h-full min-h-[260px] object-cover rounded-3xl border"><div class="rounded-3xl border p-7 bg-slate-50"><p class="text-xs font-bold text-tm mb-2">2박 연박</p><h3 class="font-bold text-xl mb-2">그랜드 메르큐어 벳부 베이 리조트 &amp; 스파</h3><p class="text-sm text-slate-600">Grand Mercure Beppu Bay Resort &amp; Spa 또는 동급</p><p class="text-sm text-slate-600 mt-3">大分県速見郡日出町平道入江1825</p><a href="https://map.kakao.com/link/map/Grand%20Mercure%20Beppu%20Bay,33.35619,131.49838" target="_blank" rel="noopener noreferrer" class="inline-flex mt-5 bg-tm text-white px-4 py-2.5 rounded-xl text-sm font-bold">카카오맵 위치 보기</a><p class="text-xs text-slate-400 mt-4">동급 가능 · 호텔 전경은 추후 교체 가능.</p></div></div></div></section>
+        <section id="smart-info" class="py-16 bg-slate-50 border-t"><div class="container mx-auto px-4 max-w-6xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">여행 스마트 정보</h2><p class="text-sm text-slate-500 mt-2">날씨와 일본어 회화, 준비물만 간결하게 확인하세요.</p></div><div class="grid md:grid-cols-2 gap-5"><div class="bg-gradient-to-br from-blue-600 to-tm-dark rounded-3xl p-6 text-white"><h3 class="text-sm font-bold text-blue-100 mb-2">후쿠오카 · 벳부 날씨</h3><p id="weather-temp" class="text-5xl font-black">--°</p><p id="weather-desc" class="text-sm mt-1">불러오는 중</p><p id="clothing-desc" class="text-xs mt-4 bg-white/15 rounded-xl p-3">3월 겉옷과 편한 운동화를 준비해 주세요.</p><div id="weekly-forecast" class="flex gap-2 overflow-x-auto no-scrollbar mt-4 text-xs"></div></div><div class="bg-tm rounded-3xl p-6 text-white flex flex-col justify-center items-center text-center"><div class="text-4xl mb-3">🇯🇵</div><h3 class="text-xl font-bold">일본어 회화 카드</h3><p class="text-sm text-blue-100 mt-2 mb-5">식당·이동·도움 요청 문장을 바로 보여 주세요.</p><button onclick="openPhraseModal()" class="bg-white text-tm font-bold px-6 py-3 rounded-xl">회화 카드 열기</button></div></div></div></section>
+        <section id="check" class="py-16 bg-white border-t"><div class="container mx-auto px-4 max-w-5xl grid md:grid-cols-2 gap-6"><div class="bg-slate-50 rounded-3xl border p-6"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl">짐 체크</h3><button onclick="resetChecklist()" class="text-xs text-slate-400 underline">초기화</button></div><div id="checklist-container" class="space-y-2"></div></div><div class="bg-yellow-50 rounded-3xl border border-yellow-200 p-6 flex flex-col"><h3 class="font-bold text-xl mb-3 text-yellow-800">메모</h3><textarea id="travel-memo" class="flex-1 min-h-[220px] rounded-2xl border border-yellow-300 p-4 text-sm" placeholder="방 번호나 개인 준비사항을 적어 두세요. 이 기기에 저장됩니다."></textarea></div></div></section>
+        <section id="contact" class="py-16 bg-blue-50 border-t"><div class="container mx-auto px-4 max-w-5xl"><h2 class="text-3xl font-bold text-center mb-8">연락</h2><div class="grid md:grid-cols-2 gap-4"><div class="bg-tm text-white rounded-3xl p-7"><div class="bg-white rounded-2xl px-3 py-2 inline-flex mb-5"><img src="assets/images/spero-logo.png" alt="스페로투어" class="h-9"></div><div class="space-y-3"><div class="contact-row"><span class="contact-badge bg-white/20">대표</span><div><p class="font-bold">정기원</p><a class="text-blue-100 font-bold" href="tel:01082632788">010-8263-2788</a></div></div><div class="contact-row"><span class="contact-badge bg-white/20">홈</span><a class="font-bold underline break-all" href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer">sperotour.ybtour.co.kr</a></div><div class="contact-row"><span class="contact-badge bg-white/20">현지</span><div><p class="font-bold">현지 가이드 · 미정</p><p class="text-sm text-blue-100">출발 전 안내</p></div></div></div></div><div class="bg-white rounded-3xl border p-7"><h3 class="font-bold text-xl text-rose-800 mb-3">주후쿠오카 대한민국 총영사관</h3><a href="tel:+81927710461" class="font-bold">+81-92-771-0461</a><p class="text-sm text-slate-500 mt-1 mb-4">긴급 상황에는 영사콜센터를 이용하세요.</p><p class="text-sm font-bold">영사콜센터 24시간</p><a href="tel:+82232100404" class="text-rose-600 font-bold">+82-2-3210-0404</a></div></div></div></section>
+        <section id="esg" class="py-14 bg-slate-800 text-white no-print"><div class="container mx-auto px-4 max-w-5xl"><div class="flex flex-col md:flex-row gap-8 items-center"><div class="md:w-1/2"><span class="inline-block bg-emerald-600 text-xs font-bold px-3 py-1 rounded-full mb-3">ESG · DIGITAL GUIDE</span><h2 class="text-2xl font-bold mb-2">종이 대신 스마트 가이드북</h2><p class="text-sm text-slate-300">일정, 동선, 준비물과 연락처를 한 화면에서 확인하며 불필요한 인쇄를 줄입니다.</p></div><div class="w-full md:w-1/2"><div class="bg-white/10 rounded-2xl p-6 text-center border border-emerald-400/40"><p class="text-sm text-emerald-300">📊 실시간 가이드북 열람</p><p id="tm-view-count" class="text-3xl font-black mt-2"><span class="tm-view-count-val">-</span><span class="text-sm font-medium">회</span></p></div></div></div></div></section>
+    </main>
+    <footer class="bg-slate-100 pt-10 pb-24 md:pb-10 no-print border-t px-4"><div class="max-w-5xl mx-auto w-full"><div class="bg-white border border-rose-200 rounded-2xl p-5 text-xs text-slate-600 leading-relaxed text-center mb-5">본 스마트 가이드북은 (주)투어메이커의 고유 지적재산입니다. <span class="tm-client-name">영진골프</span> 전용 제안서·스마트 가이드북이며, 외부 유출 시 접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-bold text-rose-700">-</span>회)가 자동 기록됩니다.</div><div class="bg-white rounded-3xl border p-7 text-center"><img src="assets/images/spero-logo.png" alt="스페로투어" class="brand-logo mx-auto mb-3"><p class="text-sm font-bold text-slate-700">SPERO WORLD TRAVEL · 대표 정기원</p><a href="tel:01082632788" class="text-tm font-bold">010-8263-2788</a><span class="text-slate-300 mx-2">·</span><a href="https://sperotour.ybtour.co.kr/" target="_blank" rel="noopener noreferrer" class="text-tm font-bold underline">공식 홈페이지</a><p class="text-xs text-slate-500 mt-4">해외여행 · 국내여행 · 골프여행 · 맞춤형 여행</p><p class="text-sm font-bold text-slate-700 mt-3">항상 스페로투어를 이용해 주셔서 감사합니다.</p></div></div></footer>
+
+    <div id="phrase-modal" class="fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-black/70 px-0 sm:px-4 no-print" onclick="closePhraseModal()">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+            <div class="bg-tm text-white p-4 flex justify-between items-center"><h3 class="font-bold">일본어 카드</h3><button type="button" onclick="closePhraseModal()" class="text-xl" aria-label="닫기">×</button></div>
+            <div class="p-4 grid grid-cols-2 gap-2 overflow-y-auto bg-slate-50">
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('👋','안녕하세요','こんにちは','곤니치와')">안녕하세요</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🙏','감사합니다','ありがとうございます','아리가토 고자이마스')">감사합니다</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('♨️','온천은 어디인가요?','温泉はどこですか？','온센와 도코데스카')">온천</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🚻','화장실은 어디인가요?','トイレはどこですか？','토이레와 도코데스카')">화장실</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('💳','계산해 주세요','お会計をお願いします','오카이케이오 오네가이시마스')">계산</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🍜','맛있습니다','おいしいです','오이시이데스')">맛있어요</button>
+                <button type="button" class="bg-white border rounded-xl p-3 text-sm font-bold" onclick="showPhrase('🚌','버스는 어디인가요?','バスはどこですか？','바스와 도코데스카')">버스</button>
+                <button type="button" class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-sm font-bold text-rose-700" onclick="showPhrase('🚨','도와주세요','助けてください','타스케테 쿠다사이')">도와주세요</button>
+            </div>
+            <div id="phrase-display" class="hidden p-5 border-t text-center">
+                <p id="p-kr" class="font-bold text-slate-500"></p>
+                <p id="p-jp" class="text-3xl font-black text-tm my-2"></p>
+                <p id="p-prn" class="text-sm text-blue-600 font-bold"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t flex justify-around py-2 text-[10px] font-medium z-50 no-print">
+        <a href="#home" class="flex flex-col items-center text-tm"><i class="fa-solid fa-house text-lg"></i>홈</a>
+        <a href="#map-section" class="flex flex-col items-center"><i class="fa-solid fa-map-location-dot text-lg"></i>동선</a>
+        <a href="#schedule" class="flex flex-col items-center"><i class="fa-regular fa-calendar text-lg"></i>일정</a>
+        <a href="#contact" class="flex flex-col items-center text-rose-600"><i class="fa-solid fa-phone text-lg"></i>연락</a>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+    <script>
+        const TEST_DATE = "";
+        const EVENT_START='2027-03-26', EVENT_END='2027-03-28';
+        const EVENT_DAYS = { '2027-03-26':'day1', '2027-03-27':'day2', '2027-03-28':'day3' };
+        const PRINT_FILENAME = '270326_큐슈_일정표';
+        const PAGE_TITLE = document.title;
+        window.addEventListener('beforeprint', () => { document.title = PRINT_FILENAME; });
+        window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
+
+        function getGuidebookToday() {
+            const q = new URLSearchParams(location.search).get('test_date');
+            if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+            if (TEST_DATE) return TEST_DATE;
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+        }
+        function ymdDiffDays(a, b) {
+            const [ay, am, ad] = a.split('-').map(Number);
+            const [by, bm, bd] = b.split('-').map(Number);
+            return Math.round((Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd)) / 86400000);
+        }
+        function getTodayDayKey() { return EVENT_DAYS[getGuidebookToday()] || null; }
+        function openSchedule(dayKey) {
+            document.querySelectorAll('.schedule-pane').forEach(el => el.classList.add('hidden'));
+            document.getElementById(dayKey)?.classList.remove('hidden');
+            document.querySelectorAll('.sched-tab').forEach(btn => {
+                const on = btn.dataset.day === dayKey;
+                btn.classList.toggle('bg-tm', on);
+                btn.classList.toggle('text-white', on);
+                btn.classList.toggle('border-tm', on);
+                btn.classList.toggle('bg-white', !on);
+                btn.classList.toggle('text-slate-600', !on);
+                btn.classList.toggle('border-slate-200', !on);
+            });
+        }
+        function goToTodaySchedule() {
+            const dayKey = getTodayDayKey();
+            if (dayKey) openSchedule(dayKey);
+            document.getElementById('schedule')?.scrollIntoView({ behavior: 'smooth' });
+        }
+        function goToTodayRoute() {
+            const dayKey = getTodayDayKey();
+            if (dayKey && typeof filterMap === 'function') filterMap(dayKey);
+            document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+        function initEventDayUI() {
+            const bar = document.getElementById('event-day-bar');
+            const dayKey = getTodayDayKey();
+            const on = !!dayKey;
+            bar.classList.toggle('hidden', !on);
+            document.body.classList.toggle('event-day', on);
+            openSchedule(dayKey || 'day1');
+            const today = getGuidebookToday();
+            const badge = document.getElementById('d-day-badge');
+            const hero = document.getElementById('hero-date');
+            if (today < EVENT_START) {
+                badge.textContent = 'D-' + ymdDiffDays(EVENT_START, today);
+                badge.className = 'bg-tm text-white text-[10px] px-2.5 py-1 rounded-full font-bold';
+            } else if (today <= EVENT_END) {
+                badge.textContent = (ymdDiffDays(today, EVENT_START) + 1) + '일차';
+                badge.className = 'bg-rose-500 text-white text-[10px] px-2.5 py-1 rounded-full font-bold';
+                if (hero) hero.textContent = '오늘 일정은 아래 상세 일정과 동선에서 볼 수 있습니다.';
+            } else {
+                badge.textContent = '여행 종료';
+                badge.className = 'bg-slate-500 text-white text-[10px] px-2.5 py-1 rounded-full font-bold';
+            }
+        }
+        function isInAppBrowser() {
+            return /kakaotalk|naver|line\/|fbav|instagram|daumapps|everytimeapp|band\//i.test(navigator.userAgent);
+        }
+        function handlePrint() {
+            if (isInAppBrowser()) {
+                alert('이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.');
+                return;
+            }
+            window.print();
+        }
+        function shareLink() {
+            const url = location.href;
+            const title = '영진골프 큐슈 파크골프 가이드북';
+            if (navigator.share) navigator.share({ title, url }).catch(() => {});
+            else navigator.clipboard?.writeText(url);
+        }
+        function openPhraseModal() {
+            const el = document.getElementById('phrase-modal');
+            el.classList.remove('hidden'); el.classList.add('flex');
+        }
+        function closePhraseModal() {
+            const el = document.getElementById('phrase-modal');
+            el.classList.add('hidden'); el.classList.remove('flex');
+        }
+        function showPhrase(emoji, kr, jp, prn) {
+            document.getElementById('p-kr').textContent = emoji + ' ' + kr;
+            document.getElementById('p-jp').textContent = jp;
+            document.getElementById('p-prn').textContent = prn;
+            const box = document.getElementById('phrase-display');
+            box.classList.remove('hidden');
+        }
+
+        (function initViewCount() {
+            const TM_GUIDEBOOK_SLUG = '270326_Fukuoka';
+            const slug = TM_GUIDEBOOK_SLUG;
+            const key = 'tm_hit_' + slug;
+            const nodes = document.querySelectorAll('.tm-view-count-val');
+            const paint = (n) => {
+                const text = Number(n).toLocaleString('ko-KR');
+                nodes.forEach(el => { el.innerHTML = text; });
+            };
+            const fallback = () => {
+                fetch('https://tally.yuki.sh/hits/tourmaker/' + slug + '.json')
+                    .then(r => r.json())
+                    .then(d => paint(d.hits || d.count || d.value || 0))
+                    .catch(() => {});
+            };
+            const seen = sessionStorage.getItem(key);
+            fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get' : 'hit') + '/tourmaker.kr/' + slug)
+                .then(r => r.json())
+                .then(d => {
+                    sessionStorage.setItem(key, '1');
+                    const n = d.value ?? d.count ?? d.hits;
+                    if (n == null) throw new Error('empty');
+                    paint(n);
+                })
+                .catch(fallback);
+        })();
+
+        const CHECK_KEY = 'spero_270326_check';
+        const CHECK_ITEMS = [
+            '여권 (잔여 유효기간 6개월 이상)', 'Visit Japan Web QR 저장', '여행자보험 · 해외 결제 카드 · 소액 현지 통화',
+            '3월 겉옷 · 편한 신발 · 우산', '상비약 · 개인 세면도구', '충전기 · 보조배터리',
+            '파크골프 클럽 (렌탈 불포함)', '운동복 · 모자 · 여분 양말'
+        ];
+        function renderChecklist() {
+            const box = document.getElementById('checklist-container');
+            const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+            box.innerHTML = CHECK_ITEMS.map((label, i) => {
+                const id = 'chk_' + i;
+                return '<label class="flex items-center gap-3 bg-white border rounded-xl px-3 py-3 text-sm font-medium"><input type="checkbox" id="' + id + '"' + (saved[id] ? ' checked' : '') + ' class="h-5 w-5"> ' + label + '</label>';
+            }).join('');
+            box.querySelectorAll('input').forEach(cb => cb.addEventListener('change', () => {
+                const cur = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+                cur[cb.id] = cb.checked;
+                localStorage.setItem(CHECK_KEY, JSON.stringify(cur));
+            }));
+        }
+        function resetChecklist() {
+            localStorage.removeItem(CHECK_KEY);
+            renderChecklist();
+        }
+        renderChecklist();
+        (function() {
+            const memo = document.getElementById('travel-memo');
+            const key = 'spero_270326_memo';
+            memo.value = localStorage.getItem(key) || '';
+            memo.addEventListener('input', () => localStorage.setItem(key, memo.value));
+        })();
+
+        async function initLiveWidgets() {
+            try {
+                const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=131.20&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTokyo');
+                const data=await res.json(), temp=Math.round(data.current_weather.temperature), code=data.current_weather.weathercode;
+                document.getElementById('weather-temp').textContent=temp+'°';
+                document.getElementById('weather-desc').textContent=code<=3?'맑거나 구름':(code>=51&&code<=67?'비':'흐림');
+                document.getElementById('clothing-desc').textContent=temp>=18?'낮에는 가볍고 아침저녁은 선선합니다. 얇은 겉옷을 챙기세요.':'쌀쌀할 수 있습니다. 겉옷과 편한 운동화를 준비하세요.';
+                const days=['일','월','화','수','목','금','토'];
+                document.getElementById('weekly-forecast').innerHTML=data.daily.time.slice(0,5).map((t,i)=>'<div class="bg-white/15 rounded-xl px-2 py-1 text-center min-w-[52px]"><div>'+(i?' '+days[new Date(t+'T12:00:00').getDay()]:'오늘')+'</div><div class="font-bold">'+Math.round(data.daily.temperature_2m_min[i])+' / '+Math.round(data.daily.temperature_2m_max[i])+'</div></div>').join('');
+            } catch(e) { document.getElementById('weather-desc').textContent='날씨를 불러오지 못했습니다.'; }
+        }
+        initLiveWidgets();
+        initEventDayUI();
+
+        let mapInited = false, currentMap = null, mapLayers = [], mapDrawSeq = 0, activeBus = null;
+        const osrmCache = {};
+        const spots = {
+            dae:{coords:[35.8941,128.6586],title:'대구공항',color:'#64748b',icon:'✈️'},
+            fuk:{coords:[33.5859,130.4507],title:'후쿠오카공항',color:'#64748b',icon:'✈️'},
+            jissoji:{coords:[33.30176,131.48267],title:'실상지 파크골프장',color:'#0ea5e9',icon:'⛳'},
+            hotel:{coords:[33.35619,131.49838],title:'벳부 베이 호텔',color:'#0D61B1',icon:'🏨'},
+            ajimu:{coords:[33.44588,131.354726],title:'안심원 파크골프장',color:'#f59e0b',icon:'⛳'},
+            kinrin:{coords:[33.26672,131.36904],title:'긴린코',color:'#f59e0b',icon:'🌊'},
+            yufuin:{coords:[33.26609,131.36321],title:'유후인 거리',color:'#f59e0b',icon:'🌸'},
+            yunohana:{coords:[33.31828,131.45239],title:'유노하나 재배지',color:'#f59e0b',icon:'♨️'},
+            kamado:{coords:[33.31645,131.47245],title:'가마도지옥',color:'#f59e0b',icon:'♨️'},
+            dazaifu:{coords:[33.51945,130.53446],title:'다자이후',color:'#10b981',icon:'⛩️'},
+            momochi:{coords:[33.5932,130.3516],title:'시사이드 모모치',color:'#10b981',icon:'🌊'},
+            tower:{coords:[33.5933,130.3515],title:'후쿠오카타워',color:'#10b981',icon:'🗼'},
+            lalaport:{coords:[33.5857,130.4228],title:'라라포트',color:'#10b981',icon:'🛍️'},
+            duty:{coords:[33.5897,130.4206],title:'면세점',color:'#10b981',icon:'🛍️'}
+        };
+        const routes = {
+            all:{maxZoom:8,points:['dae','fuk','jissoji','hotel','ajimu','kinrin','yufuin','yunohana','kamado','dazaifu','momochi','tower','lalaport','duty'],lines:[
+                {pts:['dae','fuk'],color:'#64748b',mode:'air'},{pts:['fuk','jissoji','hotel'],color:'#0ea5e9'},
+                {pts:['hotel','ajimu','kinrin','yufuin','yunohana','kamado','hotel'],color:'#f59e0b'},
+                {pts:['hotel','dazaifu','momochi','tower','lalaport','duty','fuk'],color:'#10b981'},{pts:['fuk','dae'],color:'#64748b',mode:'air'}]},
+            day1:{maxZoom:12,points:['dae','fuk','jissoji','hotel'],lines:[{pts:['dae','fuk'],color:'#64748b',mode:'air'},{pts:['fuk','jissoji','hotel'],color:'#0ea5e9'}]},
+            day2:{maxZoom:12,points:['hotel','ajimu','kinrin','yufuin','yunohana','kamado','hotel'],lines:[{pts:['hotel','ajimu','kinrin','yufuin','yunohana','kamado','hotel'],color:'#f59e0b'}]},
+            day3:{maxZoom:12,points:['hotel','dazaifu','momochi','tower','lalaport','duty','fuk','dae'],lines:[{pts:['hotel','dazaifu','momochi','tower','lalaport','duty','fuk'],color:'#10b981'},{pts:['fuk','dae'],color:'#64748b',mode:'air'}]}
+        };
+        const mapHints={all:'전체 여정 · 항공 점선, 차량 실제 도로',day1:'1일차 · 대구 → 후쿠오카 → 실상지 → 벳부',day2:'2일차 · 안심원 → 유후인 → 벳부',day3:'3일차 · 다자이후 → 후쿠오카 → 대구'};
+        function isMobileView(){ return window.matchMedia('(max-width: 768px)').matches; }
+        function pathMeters(path){ let t=0; for(let i=1;i<path.length;i++) t += L.latLng(path[i-1]).distanceTo(L.latLng(path[i])); return t; }
+        function formatApproxKm(meters){
+            if(!meters) return '';
+            if(meters<800) return '약 '+Math.round(meters/100)*100+'m';
+            const km=meters/1000;
+            if(km<10) return '약 '+(Math.round(km*2)/2)+'km';
+            if(km<50) return '약 '+Math.round(km)+'km';
+            if(km<400) return '약 '+Math.round(km/5)*5+'km';
+            return '약 '+Math.round(km/50)*50+'km';
+        }
+        function estimateSeconds(meters, mode){ if(!meters) return 0; return meters / ((mode==='air'?800:25)/3.6); }
+        function groupTravelSeconds(seconds, mode){ if(!seconds) return 0; if(mode==='air') return seconds; return Math.max(12*60, seconds*1.4+10*60); }
+        function formatApproxTime(seconds){
+            if(!seconds) return '';
+            const min=Math.max(1, Math.ceil(seconds/60));
+            if(min<55) return '약 '+Math.max(15, Math.ceil(min/5)*5)+'분';
+            const rounded=Math.ceil(min/10)*10, h=Math.floor(rounded/60), m=rounded%60;
+            if(!h) return '약 '+m+'분';
+            if(!m) return '약 '+h+'시간';
+            return '약 '+h+'시간 '+m+'분';
+        }
+        function setMapDistance(fromKey, toKey, meters, seconds, mode){
+            const box=document.getElementById('map-distance');
+            if(!fromKey){ box.classList.add('hidden'); return; }
+            box.classList.remove('hidden');
+            document.getElementById('map-distance-leg').textContent = spots[fromKey].title+' → '+spots[toKey].title;
+            document.getElementById('map-distance-time').textContent = formatApproxTime(groupTravelSeconds(seconds, mode));
+            document.getElementById('map-distance-km').textContent = formatApproxKm(meters);
+        }
+        function pinIcon(spot){
+            return L.divIcon({ className:'custom-icon', html:'<div class="map-pin-wrap"><div class="map-pin-dot" style="background:'+spot.color+'">'+spot.icon+'</div><span class="map-pin-label">'+spot.title+'</span></div>', iconSize:[96,52], iconAnchor:[48,16] });
+        }
+        const PLANE_REST_DEG=45, BUS_REST_DEG=90;
+        function bearingDeg(from, to){
+            const lat1=from[0]*Math.PI/180, lat2=to[0]*Math.PI/180, dLng=(to[1]-from[1])*Math.PI/180;
+            const y=Math.sin(dLng)*Math.cos(lat2);
+            const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLng);
+            return (Math.atan2(y,x)*180/Math.PI+360)%360;
+        }
+        function headingPair(latlngs, i){
+            const a=latlngs[Math.max(0, Math.min(i, latlngs.length-1))];
+            let j=Math.min(Math.max(i+1,1), latlngs.length-1);
+            while(j<latlngs.length-1 && L.latLng(a).distanceTo(L.latLng(latlngs[j]))<40) j++;
+            return [a, latlngs[j]];
+        }
+        function vehicleCssTransform(mode, from, to){
+            if(!from||!to) return 'rotate(0deg)';
+            if(L.latLng(from).distanceTo(L.latLng(to))<8) return null;
+            const heading=bearingDeg(from,to);
+            const rest=mode==='air'?PLANE_REST_DEG:BUS_REST_DEG;
+            let rot=heading-rest;
+            while(rot>180) rot-=360;
+            while(rot<-180) rot+=360;
+            if(mode!=='air' && Math.abs(rot)>90){
+                const flip=rot>0?rot-180:rot+180;
+                return 'scaleX(-1) rotate('+flip+'deg)';
+            }
+            return 'rotate('+rot+'deg)';
+        }
+        function vehicleIcon(mode, from, to){
+            const emoji=mode==='air'?'✈️':'🚌';
+            const transform=vehicleCssTransform(mode, from, to)||'rotate(0deg)';
+            return L.divIcon({ className:'custom-icon', html:'<div class="map-bus" style="transform:'+transform+'">'+emoji+'</div>', iconSize:[28,28], iconAnchor:[14,14] });
+        }
+        function applyVehicleHeading(marker, from, to, mode){
+            const transform=vehicleCssTransform(mode, from, to);
+            if(!transform) return;
+            const el=marker.getElement()?.querySelector('.map-bus');
+            if(el) el.style.transform=transform;
+        }
+        function clearMapLayers(){
+            if(activeBus) activeBus._aborted=true;
+            activeBus=null;
+            mapLayers.forEach(layer => { if(layer._aborted!==undefined) layer._aborted=true; currentMap.removeLayer(layer); });
+            mapLayers=[];
+        }
+        async function roadPath(pts){
+            const key=pts.map(p=>p.join(',')).join('|');
+            if(osrmCache[key]) return osrmCache[key];
+            try{
+                const coords=pts.map(p=>p[1]+','+p[0]).join(';');
+                const res=await fetch('https://router.project-osrm.org/route/v1/driving/'+coords+'?overview=full&geometries=geojson');
+                const data=await res.json();
+                if(data.code==='Ok' && data.routes && data.routes[0]){
+                    const path=data.routes[0].geometry.coordinates.map(([lng,lat])=>[lat,lng]);
+                    const packed={ path, meters:data.routes[0].distance, seconds:data.routes[0].duration };
+                    osrmCache[key]=packed;
+                    return packed;
+                }
+            }catch(e){}
+            const meters=pathMeters(pts);
+            return { path:pts, meters, seconds:estimateSeconds(meters,'drive') };
+        }
+        function lineDuration(pixelLength, routeKey){
+            const mobile=isMobileView(), allView=routeKey==='all';
+            const min=mobile?(allView?1600:2800):(allView?900:1400);
+            const max=mobile?(allView?2800:5600):(allView?1800:2800);
+            const px=mobile?(allView?0.22:0.12):0.28;
+            return Math.max(min, Math.min(max, pixelLength/px));
+        }
+        function whenPathReady(polyline){
+            return new Promise(resolve => {
+                let tries=24;
+                const tick=()=>{
+                    const el=polyline.getElement();
+                    if(el && typeof el.getTotalLength==='function') resolve(el);
+                    else if(tries-->0) requestAnimationFrame(tick);
+                    else resolve(null);
+                };
+                requestAnimationFrame(tick);
+            });
+        }
+        function moveMarkerAlong(marker, polyline, latlngs, duration, mode){
+            return new Promise(resolve=>{
+                if(!marker||!latlngs||latlngs.length<2){resolve();return;}
+                const d=[0]; let total=0;
+                for(let i=1;i<latlngs.length;i++){total+=L.latLng(latlngs[i-1]).distanceTo(L.latLng(latlngs[i]));d.push(total);}
+                const started=performance.now(), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+                function frame(now){
+                    if(marker._aborted){resolve();return;}
+                    const t=Math.min(1,(now-started)/duration), target=total*ease(t);
+                    let i=1; while(i<d.length&&d[i]<target)i++;
+                    const a=latlngs[i-1],b=latlngs[Math.min(i,latlngs.length-1)],f=(target-d[i-1])/((d[i]-d[i-1])||1);
+                    const ll=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+                    marker.setLatLng(ll); polyline.setLatLngs(latlngs.slice(0,i).concat([ll]));
+                    const pair=headingPair(latlngs,i-1); applyVehicleHeading(marker,pair[0],pair[1],mode);
+                    if(t<1)requestAnimationFrame(frame);else{polyline.setLatLngs(latlngs);resolve();}
+                }
+                requestAnimationFrame(frame);
+            });
+        }
+        function fitPath(path, maxZoom){
+            return new Promise(resolve => {
+                if(!currentMap || !path || path.length<2){ resolve(); return; }
+                let done=false;
+                const finish=()=>{ if(done) return; done=true; currentMap.off('moveend', finish); resolve(); };
+                currentMap.once('moveend', finish);
+                currentMap.fitBounds(L.latLngBounds(path).pad(0.18), { animate:true, duration:0.7, maxZoom:maxZoom||12, padding:[44,44] });
+                setTimeout(finish, 850);
+            });
+        }
+        async function drawMap(routeKey){
+            if(!currentMap) return;
+            const seq=++mapDrawSeq;
+            clearMapLayers();
+            const routeData=routes[routeKey]||routes.all;
+            const hint=document.getElementById('map-hint');
+            if(hint) hint.textContent=mapHints[routeKey]||'';
+            setMapDistance('', '', 0, 0);
+            currentMap.fitBounds(L.latLngBounds(routeData.points.map(k=>spots[k].coords)), { padding:[50,50], maxZoom:routeData.maxZoom||11 });
+            const legs=[];
+            routeData.lines.forEach(line => { for(let i=0;i<line.pts.length-1;i++) legs.push({ from:line.pts[i], to:line.pts[i+1], color:line.color, mode:line.mode||'drive' }); });
+            const packed=await Promise.all(legs.map(async leg => {
+                if(leg.mode==='air'){
+                    const path=[spots[leg.from].coords, spots[leg.to].coords];
+                    const meters=pathMeters(path);
+                    return { path, meters, seconds:estimateSeconds(meters,'air') };
+                }
+                return roadPath([spots[leg.from].coords, spots[leg.to].coords]);
+            }));
+            if(seq!==mapDrawSeq) return;
+            const paths=packed.map(item=>item.path);
+            await new Promise(r=>setTimeout(r,280));
+            if(seq!==mapDrawSeq) return;
+            paths.forEach((path,i)=>{
+                const ghost=L.polyline(path,{ color:'#94a3b8', weight:3, opacity:0.2, dashArray:legs[i].mode==='air'?'10,10':null, lineJoin:'round', lineCap:'round' }).addTo(currentMap);
+                mapLayers.push(ghost);
+            });
+            const placed=new Set();
+            const addPin=key=>{
+                if(!key||placed.has(key)) return;
+                placed.add(key);
+                const marker=L.marker(spots[key].coords,{ icon:pinIcon(spots[key]), zIndexOffset:200 }).addTo(currentMap).bindTooltip(spots[key].title,{ direction:'top', offset:[0,-16] });
+                mapLayers.push(marker);
+            };
+            const legMaxZoom=leg => leg.mode==='air' ? 5 : (routeKey==='all' ? 11 : Math.max(routeData.maxZoom||12, 11));
+            await fitPath(paths[0], legMaxZoom(legs[0]));
+            if(seq!==mapDrawSeq) return;
+            addPin(legs[0].from);
+            const bus=L.marker(spots[legs[0].from].coords,{ icon:vehicleIcon(legs[0].mode, spots[legs[0].from].coords, spots[legs[0].to].coords), zIndexOffset:900 }).addTo(currentMap);
+            bus._aborted=false; activeBus=bus; mapLayers.push(bus);
+            for(let i=0;i<legs.length;i++){
+                if(seq!==mapDrawSeq) return;
+                const leg=legs[i], path=paths[i];
+                const meters=packed[i].meters||pathMeters(path);
+                const seconds=packed[i].seconds||estimateSeconds(meters, leg.mode);
+                bus.setIcon(vehicleIcon(leg.mode, spots[leg.from].coords, spots[leg.to].coords));
+                bus.setLatLng(path[0]);
+                setMapDistance(leg.from, leg.to, meters, seconds, leg.mode);
+                await fitPath(path, legMaxZoom(leg));
+                if(seq!==mapDrawSeq) return;
+                const poly=L.polyline([path[0]],{ color:leg.color, weight:leg.mode==='air'?3:5, opacity:0.95, dashArray:leg.mode==='air'?'10 8':null, lineJoin:'round', lineCap:'round' }).addTo(currentMap);
+                mapLayers.push(poly);
+                const ms=lineDuration(Math.max(320,path.length*10),routeKey);
+                await moveMarkerAlong(bus,poly,path,ms,leg.mode);
+                if(seq!==mapDrawSeq) return;
+                addPin(leg.to);
+                await new Promise(r=>setTimeout(r, isMobileView()?280:140));
+            }
+            if(seq!==mapDrawSeq) return;
+            if(bus && currentMap.hasLayer(bus)) currentMap.removeLayer(bus);
+            mapLayers=mapLayers.filter(layer=>layer!==bus);
+            if(activeBus===bus) activeBus=null;
+            const finalKeys=routeData.points.filter(k=>k!=='dae');
+            currentMap.fitBounds(L.latLngBounds((finalKeys.length?finalKeys:routeData.points).map(k=>spots[k].coords)), { padding:[40,40], maxZoom: routeKey==='all'?8:Math.min(routeData.maxZoom||11,11), animate:true });
+        }
+        function mapZoom(delta){ if(!currentMap) return; delta>0?currentMap.zoomIn():currentMap.zoomOut(); }
+        function setMapBtnActive(day){
+            document.querySelectorAll('.map-btn').forEach(btn => {
+                btn.classList.remove('bg-tm','text-white','shadow-md');
+                btn.classList.add('bg-white','text-slate-600');
+            });
+            const target=document.getElementById('btn-map-'+day);
+            if(target){ target.classList.remove('bg-white','text-slate-600'); target.classList.add('bg-tm','text-white','shadow-md'); }
+        }
+        function initMap(initialKey){
+            if(mapInited || !window.L) return;
+            mapInited=true;
+            currentMap=L.map('map',{ scrollWheelZoom:false, zoomControl:false });
+            if(typeof L.maplibreGL==='function') L.maplibreGL({ style:'https://tiles.openfreemap.org/styles/positron' }).addTo(currentMap);
+            else L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{ maxZoom:19, attribution:'Tiles © Esri' }).addTo(currentMap);
+            const startKey=initialKey || getTodayDayKey() || (isMobileView()?'day1':'all');
+            setMapBtnActive(startKey);
+            drawMap(startKey);
+        }
+        function filterMap(day){
+            setMapBtnActive(day);
+            if(!currentMap){ initMap(day); return; }
+            drawMap(day);
+        }
+        window.filterMap=filterMap;
+        window.mapZoom=mapZoom;
+        const mapSection=document.getElementById('map-section');
+        if(mapSection && 'IntersectionObserver' in window){
+            const io=new IntersectionObserver(entries => { if(entries[0].isIntersecting){ initMap(); io.disconnect(); } }, { threshold:0.1 });
+            io.observe(mapSection);
+        } else initMap();
+    
+
+        const TM_CLIENT_NAME = '영진골프';
+        document.querySelectorAll('.tm-client-name').forEach(el => { el.textContent = TM_CLIENT_NAME; });
+
+        (function initSecurityShield() {
+            const isEditable = el => el && (['INPUT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable);
+            ['contextmenu', 'selectstart', 'dragstart'].forEach(type => {
+                document.addEventListener(type, e => { if (!isEditable(e.target)) e.preventDefault(); });
+            });
+            document.addEventListener('keydown', e => {
+                if (isEditable(e.target)) return;
+                const key = (e.key || '').toUpperCase();
+                const mod = e.ctrlKey || e.metaKey;
+                if (key === 'F12' || (mod && e.shiftKey && ['I','J','C'].includes(key)) || (mod && ['C','U','S'].includes(key))) {
+                    e.preventDefault();
+                }
+            });
+        })();
+
+        (function initSmartSecurityLock() {
+            const VALID_PASSWORDS = ['0326'];
+            const unlockStorageKey = today => today > EVENT_END
+                ? 'tm_unlocked_after_' + EVENT_END
+                : 'tm_unlocked_' + EVENT_START;
+            const shouldRequirePassword = today =>
+                ymdDiffDays(EVENT_START, today) > 14 || today > EVENT_END;
+            function setLockVisible(on) {
+                const modal = document.getElementById('guidebook-lock-modal');
+                modal.classList.toggle('hidden', !on);
+                modal.classList.toggle('flex', on);
+                document.documentElement.style.overflow = on ? 'hidden' : '';
+                document.body.style.overflow = on ? 'hidden' : '';
+            }
+            window.verifyGuidebookPassword = function () {
+                const today = getGuidebookToday();
+                const input = document.getElementById('lock-password-input');
+                const error = document.getElementById('lock-error-msg');
+                if (VALID_PASSWORDS.includes((input.value || '').trim())) {
+                    localStorage.setItem(unlockStorageKey(today), 'true');
+                    error.classList.add('hidden');
+                    setLockVisible(false);
+                } else {
+                    error.classList.remove('hidden');
+                    input.classList.add('shake', 'border-rose-500');
+                    setTimeout(() => input.classList.remove('shake', 'border-rose-500'), 500);
+                    input.select();
+                }
+            };
+            document.getElementById('lock-password-input').addEventListener('keydown', e => {
+                if (e.key === 'Enter') window.verifyGuidebookPassword();
+            });
+            const today = getGuidebookToday();
+            setLockVisible(shouldRequirePassword(today) && localStorage.getItem(unlockStorageKey(today)) !== 'true');
+        })();
+
+        // ==========================================
+        // [투어메이커] 지적재산권 콘솔 경고 + 도용 입증용 핑거프린트 트랩
+        // ==========================================
+        (function initTourmakerIpNotice() {
+            if (window.__TM_IP_NOTICE__) return;
+            window.__TM_IP_NOTICE__ = true;
+            try {
+                console.log(
+                    '%c⛔ TOURMAKER SMART GUIDEBOOK — 지적재산권 보호 문서',
+                    'color:#fff;background:#004098;font-weight:800;padding:10px 14px;border-radius:6px;font-size:13px;'
+                );
+                console.log(
+                    '%c본 문서의 HTML·CSS·JS 구조, UI/UX, 인쇄 레이아웃, ESG 대시보드, D-14 보안 잠금, 지도 동선, 문의 모달 등은 (주)투어메이커의 고유 저작물입니다.\n한국저작권위원회 저작권 등록번호 C-2026-059022 (등록일 2026.11.12)\n무단 복제·소스 도용·재배포·유사 서비스 제작 시 민·형사상 법적 조치가 진행될 수 있습니다.\n© 2026 이재명 · 투어메이커 · tourmaker.kr',
+                    'color:#004098;font-weight:600;line-height:1.7;font-size:12px;'
+                );
+            } catch (e) { /* ignore */ }
+
+            if (!document.querySelector('[data-tm-ip-trap="C-2026-059022"]')) {
+                const trap = document.createElement('div');
+                trap.className = 'tm-ip-fingerprint tm-sgb-core-v2026 tm-layout-signature';
+                trap.setAttribute('data-tm-ip-trap', 'C-2026-059022');
+                trap.setAttribute('data-tm-owner', 'tourmaker');
+                trap.setAttribute('data-tm-platform', 'smart-guidebook');
+                trap.setAttribute('aria-hidden', 'true');
+                trap.style.cssText = 'position:absolute;left:-99999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+                trap.textContent = 'TOURMAKER_IP_PROTECTED_C-2026-059022';
+                (document.body || document.documentElement).appendChild(trap);
+            }
+        })();
+
+</script>
+</body>
+</html>
